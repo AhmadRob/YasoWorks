@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yasser Abu AlRob — Creative Director</title>
+    <title>Yasser Abu AlRob — Senior Designer</title>
     <!-- FAVICON -->
     <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23161614' stroke='%23c4a46b' stroke-width='4'/><path d='M 30 25 L 50 50 L 70 25 M 50 50 L 50 75' stroke='%23c4a46b' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
     <!-- Bootstrap Icons CDN -->
@@ -201,7 +201,7 @@
             transition: width .05s linear;
         }
 
-        /* --- NAV (unchanged) --- */
+        /* --- NAV --- */
         nav {
             position: fixed;
             top: 0;
@@ -327,7 +327,7 @@
             color: var(--gold);
         }
 
-        /* --- HERO (unchanged) --- */
+        /* --- HERO --- */
         #hero {
             min-height: 100svh;
             display: grid;
@@ -753,7 +753,7 @@
             z-index: 1;
         }
 
-        /* --- EXPERTISE (Bootstrap Icons) --- */
+        /* --- EXPERTISE --- */
         #expertise {
             background: var(--bg2);
         }
@@ -851,7 +851,7 @@
             font-weight: 300;
         }
 
-        /* --- WORK (modified: filters → roulette) --- */
+        /* --- WORK (new stable grid) --- */
         #work {
             background: var(--bg);
         }
@@ -870,7 +870,7 @@
             line-height: 1.05;
         }
 
-        /* --- REPLACEMENT: PROJECT ROULETTE CONTROLS --- */
+        /* --- PROJECT ROULETTE CONTROLS --- */
         .work-controls {
             display: flex;
             align-items: center;
@@ -920,21 +920,11 @@
             animation: diceRoll 0.8s var(--ease2);
         }
         @keyframes diceRoll {
-            0% {
-                transform: rotate(0deg) scale(1);
-            }
-            25% {
-                transform: rotate(120deg) scale(1.2);
-            }
-            50% {
-                transform: rotate(240deg) scale(0.8);
-            }
-            75% {
-                transform: rotate(360deg) scale(1.1);
-            }
-            100% {
-                transform: rotate(360deg) scale(1);
-            }
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(120deg) scale(1.2); }
+            50% { transform: rotate(240deg) scale(0.8); }
+            75% { transform: rotate(360deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
         }
 
         /* --- Highlight flash for selected project --- */
@@ -942,26 +932,10 @@
             animation: projectPop 1.2s var(--ease);
         }
         @keyframes projectPop {
-            0% {
-                transform: scale(1);
-                filter: brightness(1);
-                box-shadow: 0 0 0 0 rgba(196, 164, 107, 0);
-            }
-            20% {
-                transform: scale(1.04);
-                filter: brightness(1.25);
-                box-shadow: 0 0 30px 10px rgba(196, 164, 107, 0.25);
-            }
-            60% {
-                transform: scale(1.01);
-                filter: brightness(1.08);
-                box-shadow: 0 0 20px 6px rgba(196, 164, 107, 0.15);
-            }
-            100% {
-                transform: scale(1);
-                filter: brightness(1);
-                box-shadow: 0 0 0 0 rgba(196, 164, 107, 0);
-            }
+            0% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0 0 rgba(196, 164, 107, 0); }
+            20% { transform: scale(1.04); filter: brightness(1.25); box-shadow: 0 0 30px 10px rgba(196, 164, 107, 0.25); }
+            60% { transform: scale(1.01); filter: brightness(1.08); box-shadow: 0 0 20px 6px rgba(196, 164, 107, 0.15); }
+            100% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0 0 rgba(196, 164, 107, 0); }
         }
 
         /* --- Roulette Toast Notification --- */
@@ -1011,15 +985,20 @@
             color: var(--gold);
         }
 
-        /* --- Grid (unchanged) --- */
+        /* --- NEW GRID (stable column layout) --- */
         .grid {
-            columns: 3;
-            column-gap: 2px;
+            display: flex;
+            gap: 2px;
             transition: opacity .3s;
         }
+        .grid-col {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
         .grid-item {
-            break-inside: avoid;
-            margin-bottom: 2px;
             position: relative;
             overflow: hidden;
             cursor: none;
@@ -1089,7 +1068,7 @@
             background: var(--gold2);
         }
 
-        /* --- TIMELINE (unchanged) --- */
+        /* --- TIMELINE --- */
         #timeline {
             background: var(--bg2);
         }
@@ -1212,7 +1191,7 @@
             box-shadow: 0 0 10px rgba(196, 164, 107, 0.5);
         }
 
-        /* --- TOOLS (unchanged) --- */
+        /* --- TOOLS --- */
         #tools {
             background: var(--bg);
         }
@@ -1281,7 +1260,7 @@
             padding-top: 4rem;
         }
 
-        /* --- CLIENTS (unchanged) --- */
+        /* --- CLIENTS (dark theme, white plate for logos) --- */
         #clients {
             background: var(--bg2);
             padding: 7rem 0;
@@ -1336,34 +1315,43 @@
             animation-play-state: paused;
         }
         @keyframes mq {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-        .logo-chip {
-            flex-shrink: 0;
-            font-family: var(--sans);
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(245, 240, 232, 0.25);
-            padding: 1.4rem 2.5rem;
-            border: 1px solid var(--ink3);
-            white-space: nowrap;
-            transition: color .3s, background .3s, border-color .3s;
-            background: var(--bg);
-        }
-        .logo-chip:hover {
-            color: var(--ink);
-            background: var(--bg3);
-            border-color: rgba(245, 240, 232, 0.2);
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
-        /* --- CONTACT (unchanged) --- */
+        /* Dark chip with white plate inside for logo visibility */
+        .logo-chip {
+            flex-shrink: 0;
+            padding: 0.9rem 1.6rem;
+            border: 1px solid var(--ink3);
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .3s, border-color .3s;
+        }
+        .logo-chip .logo-plate {
+            background: #ede8de;
+            border-radius: 6px;
+            padding: 0.6rem 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-chip img {
+            height: 32px;
+            width: auto;
+            max-width: 140px;
+            object-fit: contain;
+            filter: none;
+            opacity: 1;
+        }
+        .logo-chip:hover {
+            background: #333333;
+            border-color: rgba(245, 240, 232, 0.25);
+        }
+
+        /* --- CONTACT --- */
         #contact {
             background: var(--bg);
         }
@@ -1393,13 +1381,8 @@
             animation: pulseAnim 2.5s ease-in-out infinite;
         }
         @keyframes pulseAnim {
-            0%,
-            100% {
-                box-shadow: 0 0 0 0 rgba(196, 164, 107, 0.5);
-            }
-            50% {
-                box-shadow: 0 0 0 8px rgba(196, 164, 107, 0);
-            }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(196, 164, 107, 0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(196, 164, 107, 0); }
         }
         .contact-headline {
             font-family: var(--serif);
@@ -1447,7 +1430,7 @@
             font-weight: 300;
         }
 
-        /* --- FOOTER (unchanged) --- */
+        /* --- FOOTER --- */
         footer {
             background: var(--bg2);
             border-top: 1px solid var(--ink3);
@@ -1473,7 +1456,7 @@
             color: var(--ink3);
         }
 
-        /* --- LIGHTBOX (fixed: always show footer, image fits) --- */
+        /* --- LIGHTBOX --- */
         #lb {
             position: fixed;
             inset: 0;
@@ -1592,30 +1575,8 @@
             color: var(--gold);
             background: var(--gold2);
         }
-        #lb-prev {
-            left: 1rem;
-        }
-        #lb-next {
-            right: 1rem;
-        }
-        @media (max-width: 900px) {
-            .lb-nav {
-                width: 36px;
-                height: 36px;
-                font-size: 1rem;
-            }
-            #lb-prev {
-                left: 0.5rem;
-            }
-            #lb-next {
-                right: 0.5rem;
-            }
-            .lb-footer {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.5rem;
-            }
-        }
+        #lb-prev { left: 1rem; }
+        #lb-next { right: 1rem; }
 
         #back-top {
             position: fixed;
@@ -1660,26 +1621,12 @@
             transition: opacity .5s;
             pointer-events: none;
         }
-        @media (max-width: 960px) {
-            .side-label {
-                display: none;
-            }
-        }
+
         .process-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 2px;
             margin-top: 5rem;
-        }
-        @media (max-width: 900px) {
-            .process-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-        @media (max-width: 560px) {
-            .process-grid {
-                grid-template-columns: 1fr;
-            }
         }
         .process-step {
             padding: 3rem 2.5rem;
@@ -1740,93 +1687,42 @@
 
         /* Responsive */
         @media (max-width: 960px) {
-            .about-grid,
-            .tools-grid,
-            .contact-grid {
+            .about-grid, .tools-grid, .contact-grid {
                 grid-template-columns: 1fr;
                 gap: 4rem;
             }
-            .contact-details {
-                padding-top: 0;
-            }
-            .grid {
-                columns: 2;
-            }
-            .tl-entries-l {
-                display: none;
-            }
-            .tl-row {
-                grid-template-columns: 40px 1fr;
-            }
-            .tl-item-r {
-                padding-left: 2rem;
-            }
-            .expertise-intro,
-            .work-intro,
-            .timeline-top,
-            .clients-head {
+            .contact-details { padding-top: 0; }
+            .grid { flex-wrap: wrap; }
+            .grid-col { flex: 1 1 calc(50% - 2px); max-width: calc(50% - 2px); }
+            .tl-entries-l { display: none; }
+            .tl-row { grid-template-columns: 40px 1fr; }
+            .tl-item-r { padding-left: 2rem; }
+            .expertise-intro, .work-intro, .timeline-top, .clients-head {
                 flex-direction: column;
                 align-items: flex-start;
             }
-            .work-controls {
-                width: 100%;
-                justify-content: flex-start;
-            }
-            #roulette-toast {
-                white-space: normal;
-                max-width: 90vw;
-                padding: 1rem 1.5rem;
-                font-size: 1rem;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
+            .work-controls { width: 100%; justify-content: flex-start; }
+            #roulette-toast { white-space: normal; max-width: 90vw; padding: 1rem 1.5rem; font-size: 1rem; flex-wrap: wrap; justify-content: center; }
         }
         @media (max-width: 640px) {
-            .nav-links {
-                display: none;
-            }
-            .nav-burger {
-                display: flex;
-            }
-            .grid {
-                columns: 1;
-            }
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            footer {
-                flex-direction: column;
-                text-align: center;
-                gap: 0.8rem;
-            }
-            .work-controls {
-                gap: 0.8rem;
-            }
-            .roulette-btn {
-                padding: 0.5rem 1.2rem;
-                font-size: 0.55rem;
-            }
-            #roulette-toast {
-                bottom: 4rem;
-                padding: 0.8rem 1.2rem;
-                font-size: 0.9rem;
-                gap: 0.8rem;
-            }
+            .nav-links { display: none; }
+            .nav-burger { display: flex; }
+            .grid { flex-direction: column; }
+            .grid-col { flex: 1 1 100%; max-width: 100%; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            footer { flex-direction: column; text-align: center; gap: 0.8rem; }
+            .work-controls { gap: 0.8rem; }
+            .roulette-btn { padding: 0.5rem 1.2rem; font-size: 0.55rem; }
+            #roulette-toast { bottom: 4rem; padding: 0.8rem 1.2rem; font-size: 0.9rem; gap: 0.8rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
+            *, *::before, *::after {
                 animation-duration: .01ms !important;
                 transition-duration: .01ms !important;
             }
         }
-        .nav-links a.active {
-            color: var(--ink);
-        }
-        .nav-links a.active::after {
-            width: 100%;
-        }
+        .nav-links a.active { color: var(--ink); }
+        .nav-links a.active::after { width: 100%; }
     </style>
 </head>
 <body>
@@ -1873,17 +1769,18 @@
         <div class="hero-titles">
             <div class="hero-pre">Riyadh, Saudi Arabia · Since 1997</div>
             <div class="hero-role-block">
-                <span class="hero-role-static">Creative</span>
-                <div class="hero-role-cycle" id="cycleBlock">
-                    <span class="cycle-word active">Director.</span>
-                    <span class="cycle-word">Designer.</span>
-                    <span class="cycle-word">Thinker.</span>
-                    <span class="cycle-word">Builder.</span>
+                <span class="hero-role-static">Senior</span>
+<div class="hero-role-cycle" id="cycleBlock">
+    <span class="cycle-word active">Designer.</span>
+    <span class="cycle-word">Thinker.</span>
+    <span class="cycle-word">Leader.</span>
+    <span class="cycle-word">Visionary.</span>
+</div>
                 </div>
             </div>
         </div>
         <div class="hero-desc">
-            <p class="hero-desc-text"><strong>27 years of agency craft</strong> across brand identity, campaigns, print and creative direction — in Riyadh's most demanding studios. From blank brief to print-ready. Every time.</p>
+            <p class="hero-desc-text"><strong>27 years of agency experience</strong> crafting brand identities, campaigns, and print communications for some of Riyadh's most demanding clients. Turning ideas into impactful visual solutions — from concept to final production.</p>
             <a href="#work" class="hero-cta">View Work <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6l5 5 5-5" stroke="currentColor" stroke-width="1.2"/></svg></a>
         </div>
         <div class="hero-year-strip">
@@ -1895,7 +1792,7 @@
 
     <span class="sec-divider" id="div1"></span>
     <button id="back-top" aria-label="Back to top"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 13V1M1 7l6-6 6 6" stroke="currentColor" stroke-width="1.2"/></svg></button>
-    <div class="side-label" id="sideLabel">Creative Director · Riyadh</div>
+    <div class="side-label" id="sideLabel">Senior Designer · Riyadh</div>
 
     <div id="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
 
@@ -1948,14 +1845,13 @@
 
     <span class="sec-divider" id="div2"></span>
 
-    <!-- WORK (filtering removed → Project Roulette) -->
+    <!-- WORK -->
     <section id="work" class="s-pad">
         <div class="work-intro">
             <div>
                 <div class="eyebrow reveal">Selected Work</div>
                 <h2 class="work-headline reveal">Projects</h2>
             </div>
-            <!-- REPLACEMENT: Roulette controls -->
             <div class="work-controls reveal">
                 <div class="work-stats">
                     <span class="stat-total" id="projectTotal">0</span> projects
@@ -1965,10 +1861,13 @@
                 </button>
             </div>
         </div>
-        <div class="grid" id="grid"></div>
+        <div class="grid" id="grid">
+            <div class="grid-col" id="col1"></div>
+            <div class="grid-col" id="col2"></div>
+            <div class="grid-col" id="col3"></div>
+        </div>
         <div class="load-more-wrap"><button class="load-more-btn" id="loadMore">Load More Projects</button></div>
-        <!-- Updated: selected projects message, no folder/placeholder reference -->
-        <p style="text-align:center;margin-top:2rem;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink3);">Selected projects from Yasser's portfolio — a curated showcase of brand, campaign, and creative direction work.</p>
+        <p style="text-align:center;margin-top:2rem;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink3);">Selected projects from Yasser's portfolio — showcasing brand identities, campaigns, and thoughtfully crafted visual experiences.</p>
     </section>
 
     <!-- ROULETTE TOAST -->
@@ -1989,15 +1888,15 @@
         <div class="tools-grid"><div><div class="eyebrow reveal">Toolkit</div><h2 class="tools-headline reveal">Software<br/>&amp; Tools</h2><div id="swGroup" class="tools-group"></div><div id="aiGroup" class="tools-group"></div></div><div class="tools-deco reveal-left">Y</div></div>
     </section>
 
-    <!-- CLIENTS -->
+    <!-- CLIENTS (dark background, white logo plates) -->
     <section id="clients"><div class="clients-head"><div><div class="eyebrow reveal">Clients</div><h2 class="clients-headline reveal">Brands I've<br/><em>shaped.</em></h2></div><div class="clients-count reveal">20+ organizations across KSA</div></div><div class="marquee-wrap"><div class="marquee-row"><div class="marquee-track" id="mq1"></div></div><div class="marquee-row"><div class="marquee-track rev" id="mq2"></div></div></div></section>
 
     <!-- CONTACT -->
     <section id="contact"><div class="contact-grid"><div class="reveal"><div class="contact-availability"><span class="avail-pulse"></span>Available for Senior Creative Roles</div><h2 class="contact-headline">Let's<br/><em>talk.</em></h2><a href="mailto:yasser.rob@gmail.com" class="contact-email-link">yasser.rob@gmail.com</a></div><div class="contact-details reveal" style="transition-delay:.2s"><div><div class="c-detail-label">Phone</div><div class="c-detail-val">+966 55 311 5513</div></div><div><div class="c-detail-label">Location</div><div class="c-detail-val">Riyadh, Saudi Arabia</div></div><div><div class="c-detail-label">Languages</div><div class="c-detail-val">Arabic (Native) · English (Fluent)</div></div><div><div class="c-detail-label">Education</div><div class="c-detail-val">BA Graphic Design &amp; Applied Arts<br/><span style="color:var(--ink2);font-size:.85rem">Yarmouk University, Jordan · 1997</span></div></div></div></div></section>
 
-    <footer><div class="footer-l">© 2025 Yasser T. Abu AlRob</div><div class="footer-c">"From concept to print-ready. Every time."</div><div class="footer-r">Riyadh · KSA</div></footer>
+    <footer><div class="footer-l">© 2026 Yasser T. Abu AlRob</div><div class="footer-c">"From concept to print-ready. Every time."</div><div class="footer-r">Riyadh · KSA</div></footer>
 
-    <!-- LIGHTBOX (updated) -->
+    <!-- LIGHTBOX -->
     <div id="lb">
         <button id="lb-close">✕ Close</button>
         <div class="lb-inner">
@@ -2057,15 +1956,17 @@
             { y: "1998–2001", r: "Graphic Designer", co: "Promoseven, Riyadh", side: "r" },
             { y: "1997–1998", r: "Production Manager & Designer", co: "AlphaGraphics, Riyadh", side: "l" },
         ];
-        const SW_TOOLS = ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Final Artwork", "Pre-press",
-            "Print Production", "Brand Development", "Workflow Mgmt", "Mac & PC"
+        const SW_TOOLS = ["Adobe Creative Suite", "Microsoft Office", "iWork", "Wondershare Filmora", "CorelDraw", "Final Artwork", "Pre-press", "Print Production", "Brand Development", "Workflow Mgmt", "Mac & PC"];
+        const AI_TOOLS = ["Adobe Firefly", "ChatGPT", "Runway", "Seedance", "Magnific", "Kling", "Veo", "Google AI Studio"];
+
+        const CLIENT_LOGOS = [
+            "Abar.png", "Al-Dawaa.png", "Alkhoyool-Alarabia.png", "AMLAK.png",
+            "Arab National Bank.png", "Burgerizzr.png", "Fayha.png", "Hana.png",
+            "IN MOTION.png", "J-B.png", "McDonald's.png", "Murabba.png",
+            "Nada.png", "Nardeen.png", "Octapharma.png", "osn.png",
+            "PHILIPS.png", "PIZZA INN.png", "Royal Guard.png", "SAB.png"
         ];
-        const AI_TOOLS = ["Midjourney", "Adobe Firefly", "DALL·E", "Runway (Video AI)"];
-        const CLIENTS = ["Almarai", "Saudi Telecom", "SABIC", "Al Rajhi Bank", "Diriyah Co.", "Vision 2030",
-            "Saudi Airlines", "Jarir Bookstore", "Extra Stores", "Al Hokair Group", "Rotana Hotels", "Olayan Group",
-            "Mobily", "Saudi Aramco", "Tamimi Markets", "Ma'aden", "Bupa Arabia", "National Guard", "NEOM",
-            "Saudi Expo"
-        ];
+
         const TICKER_ITEMS = ["Brand Identity", "Creative Direction", "Print Production", "Campaign Design",
             "AI Concepting", "Studio Management", "27 Years", "Riyadh, KSA"
         ];
@@ -2074,23 +1975,19 @@
         const $ = id => document.getElementById(id);
         const $$ = sel => document.querySelectorAll(sel);
 
-        // --- SOFT SPOTLIGHT (young image) ---
+        // --- SOFT SPOTLIGHT ---
         const spotlight = document.getElementById('youngSpotlight');
         const radius = 180;
         const feather = 35;
-
         function updateSpotlight(e) {
-            const x = e.clientX;
-            const y = e.clientY;
-            const maskValue =
-                `radial-gradient(circle ${radius}px at ${x}px ${y}px, black 0%, black ${radius - feather}px, transparent ${radius}px)`;
+            const x = e.clientX, y = e.clientY;
+            const maskValue = `radial-gradient(circle ${radius}px at ${x}px ${y}px, black 0%, black ${radius - feather}px, transparent ${radius}px)`;
             spotlight.style.webkitMask = maskValue;
             spotlight.style.mask = maskValue;
         }
         document.body.addEventListener('mousemove', updateSpotlight);
         document.body.addEventListener('mouseleave', () => {
-            spotlight.style.webkitMask =
-                'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
+            spotlight.style.webkitMask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
             spotlight.style.mask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
         });
         spotlight.style.webkitMask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
@@ -2099,20 +1996,12 @@
         // --- CURSOR ---
         const dot = document.getElementById('cursor-dot');
         const ring = document.getElementById('cursor-ring');
-        let mx = 0,
-            my = 0,
-            rx = 0,
-            ry = 0;
-        document.addEventListener('mousemove', e => { mx = e.clientX;
-            my = e.clientY; });
-
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
         function animCursor() {
-            rx += (mx - rx) * 0.12;
-            ry += (my - ry) * 0.12;
-            dot.style.left = mx + 'px';
-            dot.style.top = my + 'px';
-            ring.style.left = rx + 'px';
-            ring.style.top = ry + 'px';
+            rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+            dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
             requestAnimationFrame(animCursor);
         }
         animCursor();
@@ -2122,55 +2011,35 @@
         });
 
         // --- NAV ---
-        const navEl = document.getElementById('nav'),
-            burger = document.getElementById('burger'),
-            mobMenu = document.getElementById('mobileMenu');
+        const navEl = document.getElementById('nav'), burger = document.getElementById('burger'), mobMenu = document.getElementById('mobileMenu');
         window.addEventListener('scroll', () => navEl.classList.toggle('solid', window.scrollY > 40), { passive: true });
         burger.addEventListener('click', () => {
-            burger.classList.toggle('open');
-            mobMenu.classList.toggle('open');
-            if (mobMenu.classList.contains('open')) [...mobMenu.querySelectorAll('a')].forEach((a, i) => a
-                .style.transitionDelay = `${i * 0.08 + 0.1}s`);
+            burger.classList.toggle('open'); mobMenu.classList.toggle('open');
+            if (mobMenu.classList.contains('open')) [...mobMenu.querySelectorAll('a')].forEach((a, i) => a.style.transitionDelay = `${i * 0.08 + 0.1}s`);
         });
-
-        function closeMenu() { burger.classList.remove('open');
-            mobMenu.classList.remove('open'); }
+        function closeMenu() { burger.classList.remove('open'); mobMenu.classList.remove('open'); }
 
         // --- SCROLL PROGRESS ---
         const prog = document.getElementById('scroll-progress');
-        window.addEventListener('scroll', () => {
-            const h = document.documentElement.scrollHeight - window.innerHeight;
-            prog.style.width = (window.scrollY / h * 100) + '%';
-        }, { passive: true });
+        window.addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - window.innerHeight; prog.style.width = (window.scrollY / h * 100) + '%'; }, { passive: true });
 
         // --- CYCLE WORDS ---
-        const cycleWords = document.querySelectorAll('.cycle-word');
-        let ci = 0;
+        const cycleWords = document.querySelectorAll('.cycle-word'); let ci = 0;
         setInterval(() => {
-            cycleWords[ci].classList.remove('active');
-            cycleWords[ci].classList.add('exit');
-            const prev = ci;
-            ci = (ci + 1) % cycleWords.length;
-            cycleWords[ci].classList.add('active');
-            setTimeout(() => cycleWords[prev].classList.remove('exit'), 800);
+            cycleWords[ci].classList.remove('active'); cycleWords[ci].classList.add('exit');
+            const prev = ci; ci = (ci + 1) % cycleWords.length;
+            cycleWords[ci].classList.add('active'); setTimeout(() => cycleWords[prev].classList.remove('exit'), 800);
         }, 2400);
 
         // --- TICKER ---
         const tickerTrack = document.getElementById('tickerTrack');
         [...TICKER_ITEMS, ...TICKER_ITEMS].forEach(t => {
-            const div = document.createElement('div');
-            div.className = 'ticker-item';
-            div.innerHTML = `${t}<span class="ticker-dot"></span>`;
-            tickerTrack.appendChild(div);
+            const div = document.createElement('div'); div.className = 'ticker-item';
+            div.innerHTML = `${t}<span class="ticker-dot"></span>`; tickerTrack.appendChild(div);
         });
 
         // --- REVEAL OBSERVER ---
-        const revObs = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-                if (e.isIntersecting) { e.target.classList.add('in');
-                    revObs.unobserve(e.target); }
-            });
-        }, { threshold: 0.15 });
+        const revObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } }); }, { threshold: 0.15 });
         document.querySelectorAll('.reveal, .reveal-left').forEach(el => revObs.observe(el));
 
         // --- COUNTERS ---
@@ -2179,497 +2048,175 @@
             const step = ts => {
                 const p = Math.min((ts - start) / dur, 1);
                 const v = Math.floor(from + (to - from) * (1 - Math.pow(1 - p, 3)));
-                el.textContent = v;
-                if (p < 1) requestAnimationFrame(step);
-                else el.textContent = to;
+                el.textContent = v; if (p < 1) requestAnimationFrame(step); else el.textContent = to;
             };
             requestAnimationFrame(step);
         }
-        const cntObs = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    const from = +(e.target.dataset.from || 0);
-                    countUp(e.target, from, +e.target.dataset.to);
-                    cntObs.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.5 });
+        const cntObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { const from = +(e.target.dataset.from || 0); countUp(e.target, from, +e.target.dataset.to); cntObs.unobserve(e.target); } }); }, { threshold: 0.5 });
         document.querySelectorAll('.count').forEach(el => cntObs.observe(el));
 
         // --- CARDS DRAG ---
-        const rail = document.getElementById('cardsRail');
-        let drag = false,
-            startX2, scrollL;
-        rail.addEventListener('mousedown', e => { drag = true;
-            startX2 = e.pageX - rail.offsetLeft;
-            scrollL = rail.scrollLeft; });
+        const rail = document.getElementById('cardsRail'); let drag = false, startX2, scrollL;
+        rail.addEventListener('mousedown', e => { drag = true; startX2 = e.pageX - rail.offsetLeft; scrollL = rail.scrollLeft; });
         ['mouseup', 'mouseleave'].forEach(ev => rail.addEventListener(ev, () => drag = false));
-        rail.addEventListener('mousemove', e => {
-            if (!drag) return;
-            e.preventDefault();
-            rail.scrollLeft = scrollL - (e.pageX - rail.offsetLeft - startX2);
-        });
-        const cardObs = new IntersectionObserver(entries => {
-            entries.forEach((e, i) => {
-                if (e.isIntersecting) {
-                    setTimeout(() => e.target.classList.add('in'), i * 80);
-                    cardObs.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.15 });
+        rail.addEventListener('mousemove', e => { if (!drag) return; e.preventDefault(); rail.scrollLeft = scrollL - (e.pageX - rail.offsetLeft - startX2); });
+        const cardObs = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), i * 80); cardObs.unobserve(e.target); } }); }, { threshold: 0.15 });
         document.querySelectorAll('.exp-card').forEach(c => cardObs.observe(c));
 
         // --- SVG PLACEHOLDER ---
         function makeSVG(w, h, name, idx) {
-            const palettes = [
-                ['1c1a13', 'c9a84c'],
-                ['131318', '6b6b8a'],
-                ['131a13', '5a8a5a'],
-                ['1a1313', '8a5a5a'],
-                ['13181a', '4a7a8a'],
-                ['1a1318', '8a4a7a']
-            ];
-            const [bg, ac] = palettes[idx % palettes.length];
-            const safeN = name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+            const palettes = [['1c1a13', 'c9a84c'], ['131318', '6b6b8a'], ['131a13', '5a8a5a'], ['1a1313', '8a5a5a'], ['13181a', '4a7a8a'], ['1a1318', '8a4a7a']];
+            const [bg, ac] = palettes[idx % palettes.length]; const safeN = name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
             return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'%3E%3Crect width='${w}' height='${h}' fill='%23${bg}'/%3E%3Crect x='${w*.08}' y='${h*.08}' width='${w*.35}' height='1' fill='%23${ac}' opacity='.4'/%3E%3Ctext x='${w*.08}' y='${h*.5}' fill='%23${ac}' font-family='Georgia,serif' font-size='${Math.min(h*.08,22)}' font-style='italic' opacity='.25'%3E${encodeURIComponent(safeN)}%3C/text%3E%3C/svg%3E`;
         }
 
-        // --- GRID (no filtering, with duplicate prevention) ---
-        const grid = document.getElementById('grid');
-        let page = 0;
-        const PER_PAGE = 12;
-        const renderedIndices = new Set(); // track which project indices are already added
-
+        // --- GRID ---
+        const renderedIndices = new Set(); const PER_PAGE = 12;
         function addItem(p, i) {
-            const idx = PROJECTS.indexOf(p);
-            if (renderedIndices.has(idx)) return; // prevent duplicates
-            renderedIndices.add(idx);
-            const item = document.createElement('div');
-            item.className = 'grid-item';
-            item.dataset.idx = idx;
+            const idx = PROJECTS.indexOf(p); if (renderedIndices.has(idx)) return; renderedIndices.add(idx);
+            const colIndex = idx % 3; const colEl = document.getElementById('col' + (colIndex + 1)); if (!colEl) return;
+            const item = document.createElement('div'); item.className = 'grid-item'; item.dataset.idx = idx;
             const imagePath = `images/projects/${String(idx + 1).padStart(2, '0')}.jpg`;
-            const img = document.createElement('img');
-            img.src = imagePath;
-            img.alt = p.n;
-            img.width = 600;
-            img.loading = 'lazy';
-            img.style.background = 'var(--bg3)';
+            const img = document.createElement('img'); img.src = imagePath; img.alt = p.n; img.width = 600; img.loading = 'lazy'; img.style.background = 'var(--bg3)';
             img.onerror = () => { img.src = makeSVG(600, p.h, p.n, idx); };
-            const overlay = document.createElement('div');
-            overlay.className = 'grid-overlay';
-            overlay.innerHTML = `<div class="grid-name">${p.n}</div><div class="grid-cat">${p.c} · ${p.y}</div>`;
-            item.appendChild(img);
-            item.appendChild(overlay);
-            item.addEventListener('click', (e) => {
-                e.stopPropagation();
-                openLB(img.src, p.n, `${p.c} · ${p.y}`, idx);
-            });
-            grid.appendChild(item);
-            setTimeout(() => {
-                const o = new IntersectionObserver(entries => {
-                    entries.forEach(e => {
-                        if (e.isIntersecting) { e.target.classList.add('in');
-                            o.unobserve(e.target); }
-                    });
-                }, { threshold: 0.08 });
-                o.observe(item);
-            }, i * 40);
-            // update total
+            const overlay = document.createElement('div'); overlay.className = 'grid-overlay'; overlay.innerHTML = `<div class="grid-name">${p.n}</div><div class="grid-cat">${p.c} · ${p.y}</div>`;
+            item.appendChild(img); item.appendChild(overlay);
+            item.addEventListener('click', (e) => { e.stopPropagation(); openLB(img.src, p.n, `${p.c} · ${p.y}`, idx); });
+            colEl.appendChild(item);
+            setTimeout(() => { const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } }); }, { threshold: 0.08 }); observer.observe(item); }, i * 40);
             document.getElementById('projectTotal').textContent = renderedIndices.size;
         }
-
         function buildGrid() {
-            grid.innerHTML = '';
-            renderedIndices.clear();
-            page = 0;
-            const show = PROJECTS.slice(0, PER_PAGE);
-            show.forEach((p, i) => addItem(p, i));
-            document.getElementById('loadMore').style.display = PROJECTS.length > renderedIndices.size ? 'inline-flex' :
-            'none';
+            ['col1', 'col2', 'col3'].forEach(id => { const col = document.getElementById(id); if (col) col.innerHTML = ''; }); renderedIndices.clear();
+            const show = PROJECTS.slice(0, PER_PAGE); show.forEach((p, i) => addItem(p, i));
+            document.getElementById('loadMore').style.display = PROJECTS.length > renderedIndices.size ? 'inline-flex' : 'none';
             document.getElementById('projectTotal').textContent = PROJECTS.length;
         }
-
-        // --- LOAD MORE ---
         document.getElementById('loadMore').addEventListener('click', () => {
-            page++;
-            const start = page * PER_PAGE;
-            const end = Math.min(start + PER_PAGE, PROJECTS.length);
-            const slice = PROJECTS.slice(start, end);
-            if (slice.length === 0) {
-                document.getElementById('loadMore').style.display = 'none';
-                return;
-            }
-            slice.forEach((p, i) => addItem(p, start + i));
-            if (end >= PROJECTS.length) document.getElementById('loadMore').style.display = 'none';
+            const start = renderedIndices.size; const end = Math.min(start + PER_PAGE, PROJECTS.length); const slice = PROJECTS.slice(start, end);
+            if (slice.length === 0) { document.getElementById('loadMore').style.display = 'none'; return; }
+            slice.forEach((p, i) => addItem(p, start + i)); if (end >= PROJECTS.length) document.getElementById('loadMore').style.display = 'none';
         });
 
-        // --- ROULETTE: Surprise Me ---
-        const rouletteBtn = document.getElementById('rouletteBtn');
-        const toast = document.getElementById('roulette-toast');
-        const toastName = document.getElementById('toastName');
-        const toastCat = document.getElementById('toastCat');
-        const toastClose = document.getElementById('toastClose');
-        let toastTimer = null;
-
+        // --- ROULETTE ---
+        const rouletteBtn = document.getElementById('rouletteBtn'), toast = document.getElementById('roulette-toast'), toastName = document.getElementById('toastName'), toastCat = document.getElementById('toastCat'), toastClose = document.getElementById('toastClose'); let toastTimer = null;
         function pickRandomProject() {
-            // Remove previous highlight
             document.querySelectorAll('.grid-item.highlight').forEach(el => el.classList.remove('highlight'));
-
-            // Pick a random project
-            const idx = Math.floor(Math.random() * PROJECTS.length);
-            const p = PROJECTS[idx];
-
-            // Check if the project is already rendered
+            const idx = Math.floor(Math.random() * PROJECTS.length); const p = PROJECTS[idx];
             let target = document.querySelector(`.grid-item[data-idx="${idx}"]`);
-
             if (!target) {
-                // Need to load more until this index is rendered
                 const currentRendered = renderedIndices.size;
                 if (currentRendered < PROJECTS.length) {
-                    // Load in batches until we have the index
-                    const needed = idx + 1 - currentRendered;
-                    const batchSize = 4;
-                    let loaded = 0;
+                    const needed = idx + 1 - currentRendered; const batchSize = 4;
                     const loadInterval = setInterval(() => {
                         const remaining = PROJECTS.length - renderedIndices.size;
-                        if (remaining <= 0 || renderedIndices.has(idx)) {
-                            clearInterval(loadInterval);
-                            // Retry after a tiny delay
-                            setTimeout(pickRandomProject, 150);
-                            return;
-                        }
+                        if (remaining <= 0 || renderedIndices.has(idx)) { clearInterval(loadInterval); setTimeout(pickRandomProject, 150); return; }
                         const toLoad = Math.min(batchSize, remaining);
-                        let startIdx = renderedIndices.size;
-                        for (let i = 0; i < toLoad; i++) {
-                            if (startIdx + i < PROJECTS.length) {
-                                addItem(PROJECTS[startIdx + i], startIdx + i);
-                            }
-                        }
-                        if (renderedIndices.has(idx)) {
-                            clearInterval(loadInterval);
-                            // Retry after a tiny delay to let DOM update
-                            setTimeout(pickRandomProject, 150);
-                        }
+                        for (let i = 0; i < toLoad; i++) { const nextIdx = renderedIndices.size; if (nextIdx < PROJECTS.length) addItem(PROJECTS[nextIdx], nextIdx); }
+                        if (renderedIndices.has(idx)) { clearInterval(loadInterval); setTimeout(pickRandomProject, 150); }
                     }, 80);
                     return;
                 }
-                // Fallback: just show toast with the project name
-                showToast(p.n, p.c);
-                return;
+                showToast(p.n, p.c); return;
             }
-
-            // Scroll to target
             target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            // Highlight
-            setTimeout(() => {
-                target.classList.add('highlight');
-            }, 500);
-
-            // Show toast
+            setTimeout(() => target.classList.add('highlight'), 500);
             showToast(p.n, p.c);
-
-            // Remove highlight after animation
-            setTimeout(() => {
-                target.classList.remove('highlight');
-            }, 2000);
-
-            // Animate button
-            rouletteBtn.classList.add('spinning');
-            setTimeout(() => rouletteBtn.classList.remove('spinning'), 800);
+            setTimeout(() => target.classList.remove('highlight'), 2000);
+            rouletteBtn.classList.add('spinning'); setTimeout(() => rouletteBtn.classList.remove('spinning'), 800);
         }
-
-        function showToast(name, cat) {
-            toastName.textContent = name;
-            toastCat.textContent = cat || '';
-            toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3500);
-        }
-
+        function showToast(name, cat) { toastName.textContent = name; toastCat.textContent = cat || ''; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3500); }
         rouletteBtn.addEventListener('click', pickRandomProject);
-
-        toastClose.addEventListener('click', () => {
-            toast.classList.remove('show');
-            clearTimeout(toastTimer);
-        });
-
-        // Close toast on click outside
-        document.addEventListener('click', (e) => {
-            if (toast.classList.contains('show') && !toast.contains(e.target) && e.target !== rouletteBtn) {
-                toast.classList.remove('show');
-                clearTimeout(toastTimer);
-            }
-        });
+        toastClose.addEventListener('click', () => { toast.classList.remove('show'); clearTimeout(toastTimer); });
+        document.addEventListener('click', (e) => { if (toast.classList.contains('show') && !toast.contains(e.target) && e.target !== rouletteBtn) { toast.classList.remove('show'); clearTimeout(toastTimer); } });
 
         // --- TIMELINE ---
-        const tlLeft = document.getElementById('tlLeft'),
-            tlRight = document.getElementById('tlRight'),
-            tlPath = document.getElementById('tlPath');
+        const tlLeft = document.getElementById('tlLeft'), tlRight = document.getElementById('tlRight'), tlPath = document.getElementById('tlPath');
         TIMELINE.forEach((item) => {
-            const lEl = document.createElement('div');
-            lEl.className = 'tl-item';
-            if (item.side === 'l') lEl.innerHTML =
-                `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`;
-            tlLeft.appendChild(lEl);
-            const rEl = document.createElement('div');
-            rEl.className = 'tl-item-r';
-            if (item.side === 'r') rEl.innerHTML =
-                `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`;
-            tlRight.appendChild(rEl);
+            const lEl = document.createElement('div'); lEl.className = 'tl-item'; if (item.side === 'l') lEl.innerHTML = `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`; tlLeft.appendChild(lEl);
+            const rEl = document.createElement('div'); rEl.className = 'tl-item-r'; if (item.side === 'r') rEl.innerHTML = `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`; tlRight.appendChild(rEl);
         });
-
         function updateTimeline() {
-            const sec = document.getElementById('timeline');
-            const rect = sec.getBoundingClientRect();
-            const total = sec.offsetHeight;
-            const p = Math.max(0, Math.min(1, (-rect.top + window.innerHeight * 0.55) / total));
-            tlPath.style.strokeDashoffset = 3000 - 3000 * p;
-            const allTl = document.querySelectorAll('.tl-item, .tl-item-r');
-            allTl.forEach(el => {
-                const r = el.getBoundingClientRect();
-                el.classList.toggle('lit', r.top < window.innerHeight * 0.7);
-            });
+            const sec = document.getElementById('timeline'); const rect = sec.getBoundingClientRect(); const total = sec.offsetHeight;
+            const p = Math.max(0, Math.min(1, (-rect.top + window.innerHeight * 0.55) / total)); tlPath.style.strokeDashoffset = 3000 - 3000 * p;
+            document.querySelectorAll('.tl-item, .tl-item-r').forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle('lit', r.top < window.innerHeight * 0.7); });
         }
-        window.addEventListener('scroll', updateTimeline, { passive: true });
-        updateTimeline();
+        window.addEventListener('scroll', updateTimeline, { passive: true }); updateTimeline();
 
         // --- TOOLS ---
         function makeGroup(containerId, label, tools) {
-            const wrap = document.getElementById(containerId);
-            wrap.innerHTML =
-                `<div class="tools-group-label">${label}</div><div class="tools-list" id="list-${containerId}"></div>`;
+            const wrap = document.getElementById(containerId); wrap.innerHTML = `<div class="tools-group-label">${label}</div><div class="tools-list" id="list-${containerId}"></div>`;
             const list = document.getElementById(`list-${containerId}`);
-            tools.forEach((t, i) => {
-                const el = document.createElement('div');
-                el.className = 'tool-tag';
-                el.textContent = t;
-                el.style.transitionDelay = `${i * 55}ms`;
-                list.appendChild(el);
-            });
+            tools.forEach((t, i) => { const el = document.createElement('div'); el.className = 'tool-tag'; el.textContent = t; el.style.transitionDelay = `${i * 55}ms`; list.appendChild(el); });
         }
-        makeGroup('swGroup', 'Design Software', SW_TOOLS);
-        makeGroup('aiGroup', 'AI Tools', AI_TOOLS);
-        const toolObs = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    e.target.querySelectorAll('.tool-tag').forEach(t => t.classList.add('in'));
-                    toolObs.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.2 });
-        toolObs.observe(document.getElementById('tools'));
+        makeGroup('swGroup', 'Design Software', SW_TOOLS); makeGroup('aiGroup', 'AI Tools', AI_TOOLS);
+        const toolObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.tool-tag').forEach(t => t.classList.add('in')); toolObs.unobserve(e.target); } }); }, { threshold: 0.2 }); toolObs.observe(document.getElementById('tools'));
 
-        // --- CLIENTS MARQUEE ---
-        function fillMarquee(id, names) {
-            const track = document.getElementById(id);
-            [...names, ...names].forEach(n => {
-                const el = document.createElement('div');
-                el.className = 'logo-chip';
-                el.textContent = n;
-                track.appendChild(el);
+        // --- CLIENTS MARQUEE (white plate inside dark chips) ---
+        function fillLogoMarquee(id, logos) {
+            const track = document.getElementById(id); track.innerHTML = '';
+            const doubled = [...logos, ...logos];
+            doubled.forEach(file => {
+                const chip = document.createElement('div'); chip.className = 'logo-chip';
+                const plate = document.createElement('div'); plate.className = 'logo-plate';
+                const img = document.createElement('img');
+                img.src = 'images/clients/' + encodeURI(file);
+                img.alt = file.replace(/\.png$/i, '');
+                img.loading = 'lazy';
+                img.onerror = () => { chip.style.display = 'none'; }; // hide broken logos
+                plate.appendChild(img);
+                chip.appendChild(plate);
+                track.appendChild(chip);
             });
         }
-        fillMarquee('mq1', CLIENTS);
-        fillMarquee('mq2', [...CLIENTS].reverse());
+        fillLogoMarquee('mq1', CLIENT_LOGOS);
+        fillLogoMarquee('mq2', [...CLIENT_LOGOS].reverse());
 
         // --- PROCESS ---
-        const psObs = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    $$('.process-step').forEach((s, i) => {
-                        setTimeout(() => s.classList.add('in'), i * 110);
-                    });
-                    psObs.disconnect();
-                }
-            });
-        }, { threshold: 0.15 });
-        if ($('process')) psObs.observe($('process'));
+        const psObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { $$('.process-step').forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 110)); psObs.disconnect(); } }); }, { threshold: 0.15 }); if ($('process')) psObs.observe($('process'));
 
         // --- DIVIDERS ---
-        ['div1', 'div2'].forEach(id => {
-            const el = $(id);
-            if (!el) return;
-            const o = new IntersectionObserver(entries => {
-                entries.forEach(e => {
-                    if (e.isIntersecting) { e.target.classList.add('in');
-                        o.unobserve(e.target); }
-                });
-            }, { threshold: 0.5 });
-            o.observe(el);
-        });
+        ['div1', 'div2'].forEach(id => { const el = $(id); if (!el) return; const o = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }); }, { threshold: 0.5 }); o.observe(el); });
 
         // --- BACK TOP ---
-        const backTop = $('back-top');
-        window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 600), { passive: true });
-        backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        const backTop = $('back-top'); window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 600), { passive: true }); backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
         // --- ACTIVE NAV ---
-        const sections = ['about', 'expertise', 'process', 'work', 'timeline', 'tools', 'clients', 'contact'];
-        const navLinks = $$('.nav-links a');
-
-        function updateActiveNav() {
-            let current = '';
-            sections.forEach(id => {
-                const el = $(id);
-                if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.5) current = id;
-            });
-            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current}`));
-        }
+        const sections = ['about', 'expertise', 'process', 'work', 'timeline', 'tools', 'clients', 'contact']; const navLinks = $$('.nav-links a');
+        function updateActiveNav() { let current = ''; sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.5) current = id; }); navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current}`)); }
         window.addEventListener('scroll', updateActiveNav, { passive: true });
 
         // --- SIDE LABEL ---
-        const sideLabel = $('sideLabel');
-        const sectionLabels = {
-            hero: 'Creative Director · Riyadh',
-            about: 'About Yasser',
-            expertise: 'Disciplines',
-            process: 'The Process',
-            work: 'Selected Work',
-            timeline: '27 Years',
-            tools: 'Toolkit',
-            clients: 'Clients',
-            contact: 'Get in Touch'
-        };
-
-        function updateSideLabel() {
-            let current = 'hero';
-            sections.forEach(id => {
-                const el = $(id);
-                if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id;
-            });
-            if (sideLabel) sideLabel.textContent = sectionLabels[current] || '';
-        }
+        const sideLabel = $('sideLabel'); const sectionLabels = { hero: 'Senior Designer · Riyadh', about: 'About Yasser', expertise: 'Disciplines', process: 'The Process', work: 'Selected Work', timeline: '27 Years', tools: 'Toolkit', clients: 'Clients', contact: 'Get in Touch' };
+        function updateSideLabel() { let current = 'hero'; sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id; }); if (sideLabel) sideLabel.textContent = sectionLabels[current] || ''; }
         window.addEventListener('scroll', updateSideLabel, { passive: true });
 
         // --- PARALLAX ---
-        const heroOrb = document.querySelector('.hero-orb');
-        const heroTitles = document.querySelector('.hero-titles');
-
-        function updateParallax() {
-            const sy = window.scrollY;
-            if (heroOrb) heroOrb.style.transform = `translate(${sy * 0.04}px, ${sy * 0.12}px) scale(1.04)`;
-            if (heroTitles) heroTitles.style.transform = `translateY(${sy * 0.18}px)`;
-        }
+        const heroOrb = document.querySelector('.hero-orb'), heroTitles = document.querySelector('.hero-titles');
+        function updateParallax() { const sy = window.scrollY; if (heroOrb) heroOrb.style.transform = `translate(${sy * 0.04}px, ${sy * 0.12}px) scale(1.04)`; if (heroTitles) heroTitles.style.transform = `translateY(${sy * 0.18}px)`; }
         window.addEventListener('scroll', updateParallax, { passive: true });
 
         // --- YEAR STRIP ---
-        function updateYearStrip() {
-            const yearEls = $$('.hero-year-num');
-            const p = Math.min(window.scrollY / (window.innerHeight * 0.8), 1);
-            const activeIdx = Math.min(Math.floor(p * yearEls.length), yearEls.length - 1);
-            yearEls.forEach((el, i) => el.classList.toggle('hero-year-active', i === yearEls.length - 1 - activeIdx));
-        }
+        function updateYearStrip() { const yearEls = $$('.hero-year-num'); const p = Math.min(window.scrollY / (window.innerHeight * 0.8), 1); const activeIdx = Math.min(Math.floor(p * yearEls.length), yearEls.length - 1); yearEls.forEach((el, i) => el.classList.toggle('hero-year-active', i === yearEls.length - 1 - activeIdx)); }
         window.addEventListener('scroll', updateYearStrip, { passive: true });
 
-        // --- LIGHTBOX (updated) ---
-        let lbItems = [],
-            lbCurrent = 0;
-
-        function buildLBItems() {
-            lbItems = PROJECTS.map((p) => {
-                const idx = PROJECTS.indexOf(p);
-                return { src: `images/projects/${String(idx + 1).padStart(2, '0')}.jpg`, name: p.n, meta: `${p.c} · ${p.y}`,
-                    idx: idx };
-            });
-        }
-        const lb = $('lb'),
-            lbImg = $('lb-img'),
-            lbTitleEl = $('lb-title'),
-            lbMetaEl = $('lb-meta');
-
-        function openLB(src, title, meta, idx) {
-            buildLBItems();
-            lbCurrent = lbItems.findIndex(it => it.idx === idx);
-            if (lbCurrent < 0) lbCurrent = 0;
-            showLBItem(lbCurrent);
-            lb.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function showLBItem(i) {
-            const item = lbItems[i];
-            if (!item) return;
-            lbImg.style.opacity = '0';
-            lbImg.style.transform = 'scale(0.97)';
-            setTimeout(() => {
-                lbImg.src = item.src;
-                lbTitleEl.textContent = item.name;
-                lbMetaEl.textContent = item.meta;
-                lbImg.onerror = () => { lbImg.src = makeSVG(600, 400, item.name, item.idx); };
-                lbImg.style.transition = 'opacity .4s var(--ease), transform .4s var(--ease)';
-                lbImg.style.opacity = '1';
-                lbImg.style.transform = 'scale(1)';
-            }, 150);
-            $('lb-prev').style.opacity = i > 0 ? '1' : '0.2';
-            $('lb-next').style.opacity = i < lbItems.length - 1 ? '1' : '0.2';
-        }
-        $('lb-close').addEventListener('click', closeLB);
-        lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
-        $('lb-prev').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent > 0) { lbCurrent--;
-                showLBItem(lbCurrent); } });
-        $('lb-next').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent < lbItems.length - 1) { lbCurrent++;
-                showLBItem(lbCurrent); } });
-        document.addEventListener('keydown', e => {
-            if (!lb.classList.contains('open')) return;
-            if (e.key === 'Escape') closeLB();
-            if (e.key === 'ArrowLeft' && lbCurrent > 0) { lbCurrent--;
-                showLBItem(lbCurrent); }
-            if (e.key === 'ArrowRight' && lbCurrent < lbItems.length - 1) { lbCurrent++;
-                showLBItem(lbCurrent); }
-        });
-        let lbTouchX = 0;
-        lb.addEventListener('touchstart', e => { lbTouchX = e.touches[0].clientX; }, { passive: true });
-        lb.addEventListener('touchend', e => {
-            const dx = e.changedTouches[0].clientX - lbTouchX;
-            if (Math.abs(dx) > 50) {
-                if (dx < 0 && lbCurrent < lbItems.length - 1) { lbCurrent++;
-                    showLBItem(lbCurrent); }
-                if (dx > 0 && lbCurrent > 0) { lbCurrent--;
-                    showLBItem(lbCurrent); }
-            }
-        }, { passive: true });
-
-        function closeLB() {
-            lb.classList.remove('open');
-            document.body.style.overflow = '';
-        }
+        // --- LIGHTBOX ---
+        let lbItems = [], lbCurrent = 0;
+        function buildLBItems() { lbItems = PROJECTS.map((p) => { const idx = PROJECTS.indexOf(p); return { src: `images/projects/${String(idx + 1).padStart(2, '0')}.jpg`, name: p.n, meta: `${p.c} · ${p.y}`, idx }; }); }
+        const lb = $('lb'), lbImg = $('lb-img'), lbTitleEl = $('lb-title'), lbMetaEl = $('lb-meta');
+        function openLB(src, title, meta, idx) { buildLBItems(); lbCurrent = lbItems.findIndex(it => it.idx === idx); if (lbCurrent < 0) lbCurrent = 0; showLBItem(lbCurrent); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function showLBItem(i) { const item = lbItems[i]; if (!item) return; lbImg.style.opacity = '0'; lbImg.style.transform = 'scale(0.97)'; setTimeout(() => { lbImg.src = item.src; lbTitleEl.textContent = item.name; lbMetaEl.textContent = item.meta; lbImg.onerror = () => { lbImg.src = makeSVG(600, 400, item.name, item.idx); }; lbImg.style.transition = 'opacity .4s var(--ease), transform .4s var(--ease)'; lbImg.style.opacity = '1'; lbImg.style.transform = 'scale(1)'; }, 150); $('lb-prev').style.opacity = i > 0 ? '1' : '0.2'; $('lb-next').style.opacity = i < lbItems.length - 1 ? '1' : '0.2'; }
+        $('lb-close').addEventListener('click', closeLB); lb.addEventListener('click', e => { if (e.target === lb) closeLB(); }); $('lb-prev').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } }); $('lb-next').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } });
+        document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft' && lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } if (e.key === 'ArrowRight' && lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } });
+        let lbTouchX = 0; lb.addEventListener('touchstart', e => { lbTouchX = e.touches[0].clientX; }, { passive: true }); lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - lbTouchX; if (Math.abs(dx) > 50) { if (dx < 0 && lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } if (dx > 0 && lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } } }, { passive: true });
+        function closeLB() { lb.classList.remove('open'); document.body.style.overflow = ''; }
 
         // --- BUTTON HOVER PARALLAX ---
-        $$('.hero-cta, .load-more-btn, #back-top, .roulette-btn').forEach(btn => {
-            btn.addEventListener('mousemove', e => {
-                const rect = btn.getBoundingClientRect();
-                const cx = rect.left + rect.width / 2;
-                const cy = rect.top + rect.height / 2;
-                const dx = (e.clientX - cx) * 0.25;
-                const dy = (e.clientY - cy) * 0.25;
-                btn.style.transform = `translate(${dx}px, ${dy}px)`;
-            });
-            btn.addEventListener('mouseleave', () => btn.style.transform = '');
-        });
+        $$('.hero-cta, .load-more-btn, #back-top, .roulette-btn').forEach(btn => { btn.addEventListener('mousemove', e => { const rect = btn.getBoundingClientRect(); const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2; const dx = (e.clientX - cx) * 0.25, dy = (e.clientY - cy) * 0.25; btn.style.transform = `translate(${dx}px, ${dy}px)`; }); btn.addEventListener('mouseleave', () => btn.style.transform = ''); });
 
         // --- INIT ---
-        buildGrid();
-        setTimeout(() => {
-            $$('.reveal, .reveal-left').forEach(el => {
-                const r = el.getBoundingClientRect();
-                if (r.top < window.innerHeight * 0.95) el.classList.add('in');
-            });
-        }, 120);
-        updateActiveNav();
-        updateSideLabel();
-
-        // Keyboard shortcut: press 'R' for random project
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'r' || e.key === 'R') {
-                if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-                    e.preventDefault();
-                    pickRandomProject();
-                }
-            }
-        });
+        buildGrid(); setTimeout(() => { $$('.reveal, .reveal-left').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight * 0.95) el.classList.add('in'); }); }, 120); updateActiveNav(); updateSideLabel();
+        document.addEventListener('keydown', (e) => { if (e.key === 'r' || e.key === 'R') { if (!e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); pickRandomProject(); } } });
     </script>
 </body>
 </html>
