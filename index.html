@@ -72,12 +72,14 @@
             touch-action: manipulation;
         }
 
+        /* Only hide native cursor on devices with fine pointers (desktop) */
         @media (hover: hover) and (pointer: fine) {
             body {
                 cursor: none;
             }
         }
 
+        /* On touch devices, show native cursor and hide custom cursor */
         @media (hover: none) and (pointer: coarse) {
             body {
                 cursor: auto;
@@ -86,12 +88,15 @@
             #cursor-ring {
                 display: none !important;
             }
+            /* Disable spotlight on mobile for performance */
             .bg-young-spotlight {
                 display: none !important;
             }
+            /* Hide side label on small screens */
             .side-label {
                 display: none !important;
             }
+            /* Make hover-reliant overlays work via active/tap */
             .grid-overlay {
                 transition: opacity .25s;
             }
@@ -103,6 +108,7 @@
             .grid-item.tapped img {
                 transform: scale(1.04);
             }
+            /* Cards rail - remove grab cursor */
             .cards-rail {
                 cursor: auto;
                 -webkit-overflow-scrolling: touch;
@@ -112,6 +118,7 @@
             .cards-rail:active {
                 cursor: auto;
             }
+            /* Ensure buttons are tappable */
             button,
             a,
             .roulette-btn,
@@ -130,6 +137,7 @@
                 min-width: var(--min-tap);
                 -webkit-tap-highlight-color: transparent;
             }
+            /* Active states for touch feedback */
             .roulette-btn:active,
             .load-more-btn:active,
             .hero-cta:active,
@@ -222,6 +230,7 @@
             transform: scale(1);
         }
 
+        /* All content sits above background layers */
         #hero,
         nav,
         #ticker,
@@ -2373,8 +2382,8 @@
     </div>
 
     <script>
-        // ========== TOUCH DEVICE DETECTION ==========
-        const isTouchDevice = ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+        // Refined detection: only enable cursor/spotlight on devices with fine pointer & hover
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
         // ========== DATA ==========
         const PROJECTS = [
@@ -2438,12 +2447,12 @@
         const $ = id => document.getElementById(id);
         const $$ = sel => document.querySelectorAll(sel);
 
-        // --- SOFT SPOTLIGHT (desktop only) ---
+        // --- SOFT SPOTLIGHT (desktop with fine pointer only) ---
         const spotlight = document.getElementById('youngSpotlight');
         const radius = 180;
         const feather = 35;
 
-        if (!isTouchDevice && spotlight) {
+        if (isFinePointer && spotlight) {
             function updateSpotlight(e) {
                 const x = e.clientX,
                     y = e.clientY;
@@ -2472,7 +2481,7 @@
             rx = 0,
             ry = 0;
 
-        if (!isTouchDevice && dot && ring) {
+        if (isFinePointer && dot && ring) {
             document.addEventListener('mousemove', e => { mx = e.clientX;
                 my = e.clientY; });
 
@@ -2591,7 +2600,7 @@
 
         function endDrag() {
             drag = false;
-            rail.style.cursor = isTouchDevice ? 'auto' : 'grab';
+            rail.style.cursor = isFinePointer ? 'grab' : 'auto';
         }
 
         rail.addEventListener('mousedown', e => { e.preventDefault();
@@ -2665,7 +2674,7 @@
             item.appendChild(overlay);
             item.addEventListener('click', (e) => { e.stopPropagation();
                 openLB(img.src, p.n, `${p.c} · ${p.y}`, idx); });
-            if (isTouchDevice) {
+            if (!isFinePointer) {
                 item.addEventListener('touchstart', () => item.classList.add('tapped'), { passive: true });
                 item.addEventListener('touchend', () => setTimeout(() => item.classList.remove('tapped'), 400));
                 item.addEventListener('touchcancel', () => item.classList.remove('tapped'));
@@ -2807,7 +2816,7 @@
         }, { threshold: 0.2 });
         toolObs.observe(document.getElementById('tools'));
 
-        // --- CLIENTS MARQUEE (robust fallback: always show brand name, hide when image loads) ---
+        // --- CLIENTS MARQUEE (robust fallback) ---
         function fillLogoMarquee(id, logos) {
             const track = document.getElementById(id);
             track.innerHTML = '';
@@ -2818,7 +2827,6 @@
                 const plate = document.createElement('div');
                 plate.className = 'logo-plate';
                 
-                // Always add the brand name as fallback text
                 const fallbackText = document.createElement('span');
                 fallbackText.className = 'logo-fallback';
                 fallbackText.textContent = file.replace(/\.png$/i, '');
@@ -2828,13 +2836,10 @@
                 img.alt = file.replace(/\.png$/i, '');
                 img.loading = 'lazy';
                 
-                // When image loads successfully, hide the fallback text
                 img.onload = () => {
                     img.classList.add('loaded');
                 };
-                // If image fails, the fallback text remains visible
                 img.onerror = () => {
-                    // Just keep the fallback text visible; no need to remove img as it will be broken anyway
                     img.style.display = 'none';
                 };
                 
@@ -2883,14 +2888,14 @@
         }
         window.addEventListener('scroll', updateActiveNav, { passive: true });
 
-        // --- SIDE LABEL ---
+        // --- SIDE LABEL (desktop only) ---
         const sideLabel = $('sideLabel');
         const sectionLabels = { hero: 'Senior Designer · Riyadh', about: 'About Yasser', expertise: 'Disciplines',
             process: 'The Process', work: 'Selected Work', timeline: '27 Years', tools: 'Toolkit', clients: 'Clients',
             contact: 'Get in Touch' };
 
         function updateSideLabel() {
-            if (isTouchDevice || window.innerWidth <= 960) { if (sideLabel) sideLabel.style.display = 'none'; return; }
+            if (!isFinePointer || window.innerWidth <= 960) { if (sideLabel) sideLabel.style.display = 'none'; return; }
             if (sideLabel) sideLabel.style.display = '';
             let current = 'hero';
             sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight *
@@ -2975,7 +2980,7 @@
         }, { passive: true });
 
         // --- BUTTON HOVER PARALLAX (desktop only) ---
-        if (!isTouchDevice) {
+        if (isFinePointer) {
             $$('.hero-cta, .load-more-btn, #back-top, .roulette-btn').forEach(btn => {
                 btn.addEventListener('mousemove', e => {
                     const rect = btn.getBoundingClientRect();
