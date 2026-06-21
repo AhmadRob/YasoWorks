@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Yasser Abu AlRob — Senior Designer</title>
     <!-- FAVICON -->
     <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23161614' stroke='%23c4a46b' stroke-width='4'/><path d='M 30 25 L 50 50 L 70 25 M 50 50 L 50 75' stroke='%23c4a46b' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
@@ -50,13 +50,10 @@
 
             --ease: cubic-bezier(0.16, 1, 0.3, 1);
             --ease2: cubic-bezier(0.76, 0, 0.24, 1);
-            --min-tap: 44px;
         }
 
         html {
             scroll-behavior: smooth;
-            -webkit-tap-highlight-color: transparent;
-            -webkit-font-smoothing: antialiased;
         }
 
         body {
@@ -68,98 +65,6 @@
             overflow-x: hidden;
             cursor: none;
             position: relative;
-            -webkit-overflow-scrolling: touch;
-            touch-action: manipulation;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            body {
-                cursor: none;
-            }
-        }
-
-        @media (hover: none) and (pointer: coarse) {
-            body {
-                cursor: auto;
-            }
-            #cursor-dot,
-            #cursor-ring {
-                display: none !important;
-            }
-            /* Spotlight stays visible, controlled by touch */
-            .side-label {
-                display: none !important;
-            }
-            .grid-overlay {
-                transition: opacity .25s;
-            }
-            .grid-item:active .grid-overlay,
-            .grid-item.tapped .grid-overlay {
-                opacity: 1;
-            }
-            .grid-item:active img,
-            .grid-item.tapped img {
-                transform: scale(1.04);
-            }
-            .cards-rail {
-                cursor: auto;
-                -webkit-overflow-scrolling: touch;
-                scroll-snap-type: x mandatory;
-                overflow-x: auto;
-            }
-            .cards-rail:active {
-                cursor: auto;
-            }
-            button,
-            a,
-            .roulette-btn,
-            .load-more-btn,
-            .hero-cta,
-            #back-top,
-            .grid-item,
-            .exp-card,
-            .logo-chip,
-            .nav-burger,
-            #lb-close,
-            .lb-nav,
-            .toast-close {
-                cursor: pointer;
-                min-height: var(--min-tap);
-                min-width: var(--min-tap);
-                -webkit-tap-highlight-color: transparent;
-            }
-            .roulette-btn:active,
-            .load-more-btn:active,
-            .hero-cta:active,
-            #back-top:active {
-                border-color: var(--gold) !important;
-                color: var(--gold) !important;
-                background: var(--gold2) !important;
-            }
-            .exp-card:active {
-                border-color: var(--gold);
-                background: #1f1e1b;
-            }
-            .logo-chip:active {
-                background: #333333;
-                border-color: rgba(245, 240, 232, 0.25);
-            }
-            .nav-links a:active {
-                color: var(--ink);
-            }
-            .contact-email-link:active {
-                color: var(--gold);
-                border-color: var(--gold);
-            }
-            #lb-close:active,
-            .lb-nav:active {
-                border-color: var(--gold);
-                color: var(--gold);
-                background: var(--gold2);
-            }
-            .hero-scroll {
-                bottom: 1.5rem;
-            }
         }
 
         /* --- BACKGROUND PROFILE PICTURE (old image) --- */
@@ -186,17 +91,16 @@
             transition: transform 0.8s var(--ease), filter 0.6s var(--ease);
         }
 
-        @media (hover: hover) and (pointer: fine) {
-            body:hover .bg-profile {
-                opacity: 0.28;
-            }
-            body:hover .bg-profile img {
-                transform: scale(1);
-                filter: blur(0) brightness(0.9);
-            }
+        body:hover .bg-profile {
+            opacity: 0.28;
         }
 
-        /* --- SOFT SPOTLIGHT (young image) - always visible, controlled by mouse/touch --- */
+        body:hover .bg-profile img {
+            transform: scale(1);
+            filter: blur(0) brightness(0.9);
+        }
+
+        /* --- SOFT SPOTLIGHT (young image) --- */
         .bg-young-spotlight {
             position: fixed;
             top: 0;
@@ -248,7 +152,7 @@
             background: var(--gold);
         }
 
-        /* --- CUSTOM CURSOR (desktop only via JS) --- */
+        /* --- CUSTOM CURSOR --- */
         #cursor-dot {
             position: fixed;
             z-index: 9999;
@@ -274,17 +178,15 @@
                 border-color .3s, left .08s linear, top .08s linear;
             will-change: left, top;
         }
-        @media (hover: hover) and (pointer: fine) {
-            body.hover-active #cursor-dot {
-                width: 10px;
-                height: 10px;
-                background: var(--gold);
-            }
-            body.hover-active #cursor-ring {
-                width: 60px;
-                height: 60px;
-                border-color: var(--gold);
-            }
+        body.hover-active #cursor-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+        }
+        body.hover-active #cursor-ring {
+            width: 60px;
+            height: 60px;
+            border-color: var(--gold);
         }
 
         /* --- SCROLL PROGRESS --- */
@@ -349,29 +251,22 @@
             text-decoration: none;
             transition: color .25s;
             position: relative;
-            padding: 0.5rem 0;
-            display: inline-block;
         }
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: 2px;
+            bottom: -3px;
             left: 0;
             width: 0;
             height: 1px;
             background: var(--gold);
             transition: width .3s var(--ease);
         }
-        @media (hover: hover) and (pointer: fine) {
-            .nav-links a:hover {
-                color: var(--ink);
-            }
-            .nav-links a:hover::after {
-                width: 100%;
-            }
-        }
-        .nav-links a:active {
+        .nav-links a:hover {
             color: var(--ink);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         .nav-burger {
@@ -380,28 +275,24 @@
             gap: 5px;
             background: none;
             border: none;
-            cursor: pointer;
-            padding: 10px 4px;
-            min-width: 44px;
-            min-height: 44px;
-            align-items: center;
-            justify-content: center;
+            cursor: none;
+            padding: 4px;
         }
         .nav-burger span {
             display: block;
             width: 24px;
-            height: 1.5px;
+            height: 1px;
             background: var(--ink);
             transition: transform .4s var(--ease), opacity .3s;
         }
         .nav-burger.open span:nth-child(1) {
-            transform: translateY(6.5px) rotate(45deg);
+            transform: translateY(6px) rotate(45deg);
         }
         .nav-burger.open span:nth-child(2) {
             opacity: 0;
         }
         .nav-burger.open span:nth-child(3) {
-            transform: translateY(-6.5px) rotate(-45deg);
+            transform: translateY(-6px) rotate(-45deg);
         }
 
         .mobile-menu {
@@ -414,14 +305,9 @@
             flex-direction: column;
             justify-content: center;
             gap: 2.5rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .35s var(--ease);
         }
         .mobile-menu.open {
             display: flex;
-            opacity: 1;
-            pointer-events: all;
         }
         .mobile-menu a {
             font-family: var(--serif);
@@ -432,14 +318,12 @@
             opacity: 0;
             transform: translateY(30px);
             transition: opacity .5s var(--ease), transform .5s var(--ease), color .25s;
-            display: block;
-            padding: 0.5rem 0;
         }
         .mobile-menu.open a {
             opacity: 1;
             transform: translateY(0);
         }
-        .mobile-menu a:active {
+        .mobile-menu a:hover {
             color: var(--gold);
         }
 
@@ -588,25 +472,17 @@
             padding: 1.1rem 2.2rem;
             transition: border-color .3s, color .3s, background .3s;
             white-space: nowrap;
-            min-height: 44px;
         }
-        @media (hover: hover) and (pointer: fine) {
-            .hero-cta:hover {
-                border-color: var(--gold);
-                color: var(--gold);
-                background: var(--gold2);
-            }
-            .hero-cta:hover svg {
-                transform: translateY(4px);
-            }
-        }
-        .hero-cta:active {
+        .hero-cta:hover {
             border-color: var(--gold);
             color: var(--gold);
             background: var(--gold2);
         }
         .hero-cta svg {
             transition: transform .4s var(--ease);
+        }
+        .hero-cta:hover svg {
+            transform: translateY(4px);
         }
         @keyframes fadeUp {
             to {
@@ -821,12 +697,7 @@
             gap: 0.4rem;
             transition: background .3s;
         }
-        @media (hover: hover) and (pointer: fine) {
-            .stat-box:hover {
-                background: #2a2925;
-            }
-        }
-        .stat-box:active {
+        .stat-box:hover {
             background: #2a2925;
         }
         .stat-num {
@@ -882,7 +753,7 @@
             z-index: 1;
         }
 
-        /* --- EXPERTISE --- */
+        /* --- EXPERTISE (original style, but mobile stacks vertically) --- */
         #expertise {
             background: var(--bg2);
         }
@@ -927,7 +798,6 @@
             scrollbar-width: none;
             cursor: grab;
             padding-bottom: 4px;
-            -webkit-overflow-scrolling: touch;
         }
         .cards-rail:active {
             cursor: grabbing;
@@ -945,19 +815,12 @@
             opacity: 0;
             transform: translateY(40px);
             transition: opacity .7s var(--ease), transform .7s var(--ease), border-color .4s, background .4s;
-            min-width: 280px;
         }
         .exp-card.in {
             opacity: 1;
             transform: translateY(0);
         }
-        @media (hover: hover) and (pointer: fine) {
-            .exp-card:hover {
-                border-color: var(--gold);
-                background: #1f1e1b;
-            }
-        }
-        .exp-card:active {
+        .exp-card:hover {
             border-color: var(--gold);
             background: #1f1e1b;
         }
@@ -1038,22 +901,13 @@
             border: 1px solid var(--ink3);
             color: var(--ink2);
             background: none;
-            cursor: pointer;
+            cursor: none;
             transition: all .25s;
             display: inline-flex;
             align-items: center;
             gap: 0.7rem;
-            min-height: 44px;
-            min-width: 44px;
         }
-        @media (hover: hover) and (pointer: fine) {
-            .roulette-btn:hover {
-                border-color: var(--gold);
-                color: var(--gold);
-                background: var(--gold2);
-            }
-        }
-        .roulette-btn:active {
+        .roulette-btn:hover {
             border-color: var(--gold);
             color: var(--gold);
             background: var(--gold2);
@@ -1066,47 +920,21 @@
             animation: diceRoll 0.8s var(--ease2);
         }
         @keyframes diceRoll {
-            0% {
-                transform: rotate(0deg) scale(1);
-            }
-            25% {
-                transform: rotate(120deg) scale(1.2);
-            }
-            50% {
-                transform: rotate(240deg) scale(0.8);
-            }
-            75% {
-                transform: rotate(360deg) scale(1.1);
-            }
-            100% {
-                transform: rotate(360deg) scale(1);
-            }
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(120deg) scale(1.2); }
+            50% { transform: rotate(240deg) scale(0.8); }
+            75% { transform: rotate(360deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
         }
 
         .grid-item.highlight {
             animation: projectPop 1.2s var(--ease);
         }
         @keyframes projectPop {
-            0% {
-                transform: scale(1);
-                filter: brightness(1);
-                box-shadow: 0 0 0 0 rgba(196, 164, 107, 0);
-            }
-            20% {
-                transform: scale(1.04);
-                filter: brightness(1.25);
-                box-shadow: 0 0 30px 10px rgba(196, 164, 107, 0.25);
-            }
-            60% {
-                transform: scale(1.01);
-                filter: brightness(1.08);
-                box-shadow: 0 0 20px 6px rgba(196, 164, 107, 0.15);
-            }
-            100% {
-                transform: scale(1);
-                filter: brightness(1);
-                box-shadow: 0 0 0 0 rgba(196, 164, 107, 0);
-            }
+            0% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0 0 rgba(196,164,107,0); }
+            20% { transform: scale(1.04); filter: brightness(1.25); box-shadow: 0 0 30px 10px rgba(196,164,107,0.25); }
+            60% { transform: scale(1.01); filter: brightness(1.08); box-shadow: 0 0 20px 6px rgba(196,164,107,0.15); }
+            100% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0 0 rgba(196,164,107,0); }
         }
 
         #roulette-toast {
@@ -1129,7 +957,6 @@
             align-items: center;
             gap: 1.5rem;
             white-space: nowrap;
-            max-width: 95vw;
         }
         #roulette-toast.show {
             opacity: 1;
@@ -1148,21 +975,11 @@
             border: none;
             color: var(--ink3);
             font-size: 1.2rem;
-            cursor: pointer;
-            padding: 0.5rem;
-            min-width: 44px;
-            min-height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            cursor: none;
+            padding: 0 0 0 0.5rem;
             transition: color .3s;
         }
-        @media (hover: hover) and (pointer: fine) {
-            #roulette-toast .toast-close:hover {
-                color: var(--gold);
-            }
-        }
-        #roulette-toast .toast-close:active {
+        #roulette-toast .toast-close:hover {
             color: var(--gold);
         }
 
@@ -1181,11 +998,10 @@
         .grid-item {
             position: relative;
             overflow: hidden;
-            cursor: pointer;
+            cursor: none;
             opacity: 0;
             transform: translateY(24px);
             transition: opacity .7s var(--ease), transform .7s var(--ease);
-            -webkit-tap-highlight-color: transparent;
         }
         .grid-item.in {
             opacity: 1;
@@ -1197,13 +1013,7 @@
             display: block;
             transition: transform .7s var(--ease);
         }
-        @media (hover: hover) and (pointer: fine) {
-            .grid-item:hover img {
-                transform: scale(1.04);
-            }
-        }
-        .grid-item:active img,
-        .grid-item.tapped img {
+        .grid-item:hover img {
             transform: scale(1.04);
         }
         .grid-overlay {
@@ -1216,15 +1026,8 @@
             padding: 1.5rem;
             opacity: 0;
             transition: opacity .4s;
-            pointer-events: none;
         }
-        @media (hover: hover) and (pointer: fine) {
-            .grid-item:hover .grid-overlay {
-                opacity: 1;
-            }
-        }
-        .grid-item:active .grid-overlay,
-        .grid-item.tapped .grid-overlay {
+        .grid-item:hover .grid-overlay {
             opacity: 1;
         }
         .grid-name {
@@ -1253,19 +1056,10 @@
             background: none;
             border: 1px solid var(--ink3);
             padding: 1rem 3rem;
-            cursor: pointer;
+            cursor: none;
             transition: all .3s;
-            min-height: 44px;
-            min-width: 44px;
         }
-        @media (hover: hover) and (pointer: fine) {
-            .load-more-btn:hover {
-                border-color: var(--gold);
-                color: var(--gold);
-                background: var(--gold2);
-            }
-        }
-        .load-more-btn:active {
+        .load-more-btn:hover {
             border-color: var(--gold);
             color: var(--gold);
             background: var(--gold2);
@@ -1441,22 +1235,12 @@
             transform: translateY(12px);
             transition: opacity .5s var(--ease), transform .5s var(--ease),
                 border-color .25s, color .25s, background .25s;
-            min-height: 44px;
-            display: flex;
-            align-items: center;
         }
         .tool-tag.in {
             opacity: 1;
             transform: translateY(0);
         }
-        @media (hover: hover) and (pointer: fine) {
-            .tool-tag:hover {
-                border-color: var(--gold);
-                color: var(--ink);
-                background: var(--gold2);
-            }
-        }
-        .tool-tag:active {
+        .tool-tag:hover {
             border-color: var(--gold);
             color: var(--ink);
             background: var(--gold2);
@@ -1473,7 +1257,7 @@
             padding-top: 4rem;
         }
 
-        /* --- CLIENTS (improved fallback & performance) --- */
+        /* --- CLIENTS (original fallback – hide chip if image fails) --- */
         #clients {
             background: var(--bg2);
             padding: 7rem 0;
@@ -1519,27 +1303,17 @@
             align-items: stretch;
             animation: mq 35s linear infinite;
             flex-shrink: 0;
-            will-change: transform;
         }
         .marquee-track.rev {
             animation-direction: reverse;
             animation-duration: 42s;
         }
-        .marquee-track.paused {
+        .marquee-wrap:hover .marquee-track {
             animation-play-state: paused;
         }
-        @media (hover: hover) and (pointer: fine) {
-            .marquee-wrap:hover .marquee-track {
-                animation-play-state: paused;
-            }
-        }
         @keyframes mq {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
         .logo-chip {
@@ -1551,7 +1325,6 @@
             align-items: center;
             justify-content: center;
             transition: background .3s, border-color .3s;
-            min-height: 60px;
         }
         .logo-chip .logo-plate {
             background: #ede8de;
@@ -1560,9 +1333,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            min-width: 80px;
-            min-height: 40px;
-            position: relative;
         }
         .logo-chip img {
             height: 32px;
@@ -1571,34 +1341,8 @@
             object-fit: contain;
             filter: none;
             opacity: 1;
-            transition: opacity 0.2s;
         }
-        .logo-chip .logo-fallback {
-            font-family: var(--mono);
-            font-size: 0.65rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #2a2a2a;
-            padding: 0.4rem 0.8rem;
-            white-space: nowrap;
-            position: absolute;
-            opacity: 1;
-            transition: opacity 0.2s;
-            pointer-events: none;
-        }
-        .logo-chip img.loaded {
-            opacity: 1;
-        }
-        .logo-chip img.loaded ~ .logo-fallback {
-            opacity: 0;
-        }
-        @media (hover: hover) and (pointer: fine) {
-            .logo-chip:hover {
-                background: #333333;
-                border-color: rgba(245, 240, 232, 0.25);
-            }
-        }
-        .logo-chip:active {
+        .logo-chip:hover {
             background: #333333;
             border-color: rgba(245, 240, 232, 0.25);
         }
@@ -1633,13 +1377,8 @@
             animation: pulseAnim 2.5s ease-in-out infinite;
         }
         @keyframes pulseAnim {
-            0%,
-            100% {
-                box-shadow: 0 0 0 0 rgba(196, 164, 107, 0.5);
-            }
-            50% {
-                box-shadow: 0 0 0 8px rgba(196, 164, 107, 0);
-            }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(196,164,107,0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(196,164,107,0); }
         }
         .contact-headline {
             font-family: var(--serif);
@@ -1663,15 +1402,8 @@
             border-bottom: 1px solid var(--ink3);
             padding-bottom: 1rem;
             transition: color .3s, border-color .3s;
-            word-break: break-all;
         }
-        @media (hover: hover) and (pointer: fine) {
-            .contact-email-link:hover {
-                color: var(--gold);
-                border-color: var(--gold);
-            }
-        }
-        .contact-email-link:active {
+        .contact-email-link:hover {
             color: var(--gold);
             border-color: var(--gold);
         }
@@ -1798,31 +1530,19 @@
             position: absolute;
             top: 1rem;
             right: 1rem;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0,0,0,0.5);
             border: 1px solid var(--ink3);
             color: var(--ink2);
             font-family: var(--mono);
             font-size: 0.6rem;
             letter-spacing: 0.15em;
             text-transform: uppercase;
-            padding: 0.5rem 1rem;
-            cursor: pointer;
+            padding: 0.4rem 1rem;
+            cursor: none;
             transition: all .3s;
             z-index: 10;
-            min-height: 44px;
-            min-width: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
-        @media (hover: hover) and (pointer: fine) {
-            #lb-close:hover {
-                border-color: var(--gold);
-                color: var(--gold);
-                background: var(--gold2);
-            }
-        }
-        #lb-close:active {
+        #lb-close:hover {
             border-color: var(--gold);
             color: var(--gold);
             background: var(--gold2);
@@ -1831,7 +1551,7 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0,0,0,0.4);
             border: 1px solid var(--ink3);
             color: var(--ink2);
             font-family: var(--mono);
@@ -1841,31 +1561,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
+            cursor: none;
             transition: all .25s;
             z-index: 10;
             border-radius: 50%;
-            min-height: 44px;
-            min-width: 44px;
         }
-        @media (hover: hover) and (pointer: fine) {
-            .lb-nav:hover {
-                border-color: var(--gold);
-                color: var(--gold);
-                background: var(--gold2);
-            }
-        }
-        .lb-nav:active {
+        .lb-nav:hover {
             border-color: var(--gold);
             color: var(--gold);
             background: var(--gold2);
         }
-        #lb-prev {
-            left: 1rem;
-        }
-        #lb-next {
-            right: 1rem;
-        }
+        #lb-prev { left: 1rem; }
+        #lb-next { right: 1rem; }
 
         #back-top {
             position: fixed;
@@ -1880,27 +1587,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
+            cursor: none;
             transition: all .3s;
             opacity: 0;
             pointer-events: none;
             transform: translateY(10px);
-            min-height: 44px;
-            min-width: 44px;
         }
         #back-top.show {
             opacity: 1;
             pointer-events: all;
             transform: translateY(0);
         }
-        @media (hover: hover) and (pointer: fine) {
-            #back-top:hover {
-                border-color: var(--gold);
-                color: var(--gold);
-                background: var(--gold2);
-            }
-        }
-        #back-top:active {
+        #back-top:hover {
             border-color: var(--gold);
             color: var(--gold);
             background: var(--gold2);
@@ -1940,13 +1638,7 @@
             opacity: 1;
             transform: translateY(0);
         }
-        @media (hover: hover) and (pointer: fine) {
-            .process-step:hover {
-                border-color: var(--gold);
-                background: #1a1916;
-            }
-        }
-        .process-step:active {
+        .process-step:hover {
             border-color: var(--gold);
             background: #1a1916;
         }
@@ -1988,200 +1680,55 @@
         .sec-divider.in {
             transform: scaleX(1);
         }
-        .nav-links a.active {
-            color: var(--ink);
-        }
-        .nav-links a.active::after {
-            width: 100%;
-        }
+        .nav-links a.active { color: var(--ink); }
+        .nav-links a.active::after { width: 100%; }
 
-        /* --- RESPONSIVE --- */
+        /* --- RESPONSIVE (only essential mobile fixes) --- */
         @media (max-width: 960px) {
-            .about-grid,
-            .tools-grid,
-            .contact-grid {
+            .about-grid, .tools-grid, .contact-grid {
                 grid-template-columns: 1fr;
                 gap: 4rem;
             }
-            .contact-details {
-                padding-top: 0;
-            }
-            .grid {
-                flex-wrap: wrap;
-            }
-            .grid-col {
-                flex: 1 1 calc(50% - 2px);
-                max-width: calc(50% - 2px);
-            }
-            .tl-entries-l {
-                display: none;
-            }
-            .tl-row {
-                grid-template-columns: 40px 1fr;
-            }
-            .tl-item-r {
-                padding-left: 2rem;
-            }
-            .expertise-intro,
-            .work-intro,
-            .timeline-top,
-            .clients-head {
+            .contact-details { padding-top: 0; }
+            .grid { flex-wrap: wrap; }
+            .grid-col { flex: 1 1 calc(50% - 2px); max-width: calc(50% - 2px); }
+            .tl-entries-l { display: none; }
+            .tl-row { grid-template-columns: 40px 1fr; }
+            .tl-item-r { padding-left: 2rem; }
+            .expertise-intro, .work-intro, .timeline-top, .clients-head {
                 flex-direction: column;
                 align-items: flex-start;
             }
-            .work-controls {
-                width: 100%;
-                justify-content: flex-start;
-            }
-            #roulette-toast {
-                white-space: normal;
-                max-width: 90vw;
-                padding: 1rem 1.5rem;
-                font-size: 1rem;
-                flex-wrap: wrap;
-                justify-content: center;
-                bottom: 4rem;
-            }
-            .process-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .hero-desc {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 2rem;
-                padding: 2.5rem 0 5rem;
-            }
-            .hero-year-strip {
-                display: none;
-            }
-            .side-label {
-                display: none;
-            }
-            nav {
-                padding: 1.2rem 5vw;
-            }
-            .hero-titles {
-                padding-top: 10vh;
-            }
-            .s-pad {
-                padding: 6rem 5vw;
-            }
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 2px;
-            }
-            .stat-box {
-                padding: 1.8rem 1.5rem;
-            }
+            .work-controls { width: 100%; justify-content: flex-start; }
+            #roulette-toast { white-space: normal; max-width: 90vw; padding: 1rem 1.5rem; font-size: 1rem; flex-wrap: wrap; justify-content: center; }
         }
         @media (max-width: 640px) {
-            .nav-links {
-                display: none;
-            }
-            .nav-burger {
-                display: flex;
-            }
-            .grid {
-                flex-direction: column;
-            }
-            .grid-col {
-                flex: 1 1 100%;
-                max-width: 100%;
-            }
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            footer {
-                flex-direction: column;
-                text-align: center;
-                gap: 0.8rem;
-            }
-            .work-controls {
-                gap: 0.8rem;
-            }
-            .roulette-btn {
-                padding: 0.5rem 1.2rem;
-                font-size: 0.55rem;
-            }
-            #roulette-toast {
-                bottom: 3.5rem;
-                padding: 0.8rem 1.2rem;
-                font-size: 0.9rem;
-                gap: 0.8rem;
-                left: 2vw;
-                right: 2vw;
-                transform: translateX(0) translateY(20px);
-                max-width: 96vw;
-                border-radius: 6px;
-            }
-            #roulette-toast.show {
-                transform: translateX(0) translateY(0);
-            }
-            .process-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-scroll {
-                bottom: 1.2rem;
-            }
-            .hero-scroll-track {
-                height: 30px;
-            }
-            .hero-desc {
-                padding: 2rem 0 4rem;
-            }
-            .hero-cta {
-                padding: 0.9rem 1.6rem;
-                font-size: 0.6rem;
-            }
-            .lb-nav {
-                width: 36px;
-                height: 36px;
-                font-size: 0.9rem;
-                min-width: 36px;
-                min-height: 36px;
-            }
-            #lb-prev {
-                left: 0.5rem;
-            }
-            #lb-next {
-                right: 0.5rem;
-            }
-            #lb-close {
-                top: 0.5rem;
-                right: 0.5rem;
-                padding: 0.4rem 0.8rem;
-                font-size: 0.5rem;
-                min-height: 36px;
-            }
-            #lb {
-                padding: 1rem;
-            }
-            .contact-email-link {
-                font-size: 1rem;
-                word-break: break-all;
-            }
-            .about-img-wrap {
-                aspect-ratio: 3/4;
+            .nav-links { display: none; }
+            .nav-burger { display: flex; }
+            .grid { flex-direction: column; }
+            .grid-col { flex: 1 1 100%; max-width: 100%; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            footer { flex-direction: column; text-align: center; gap: 0.8rem; }
+            .work-controls { gap: 0.8rem; }
+            .roulette-btn { padding: 0.5rem 1.2rem; font-size: 0.55rem; }
+            #roulette-toast { bottom: 4rem; padding: 0.8rem 1.2rem; font-size: 0.9rem; gap: 0.8rem; }
+            
+            /* ✨ Mobile expertise: stack cards vertically, no horizontal scroll */
+            .cards-rail {
+                flex-wrap: wrap;
+                overflow-x: visible;
+                gap: 1rem;
+                cursor: auto;
             }
             .exp-card {
-                flex: 0 0 min(300px, 85vw);
-                padding: 2rem 1.8rem;
+                flex: 1 1 100%;
+                min-width: 0;
+                scroll-snap-align: none;
             }
-            .back-top {
-                bottom: 1.5rem;
-                right: 1.5rem;
-            }
-            nav {
-                padding: 1rem 4vw;
-            }
-            .nav-mark {
-                font-size: 0.9rem;
-            }
+            .expertise-hint { display: none; } /* hide "drag" hint on mobile */
         }
         @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
+            *, *::before, *::after {
                 animation-duration: .01ms !important;
                 transition-duration: .01ms !important;
             }
@@ -2192,10 +1739,10 @@
 
     <!-- BACKGROUND LAYERS -->
     <div class="bg-profile">
-        <img src="images/profile%20pictures/Profile%20Picture%2003.png" alt="Yasser Abu AlRob Background" loading="eager">
+        <img src="images/profile%20pictures/Profile%20Picture%2003.png" alt="Yasser Abu AlRob Background">
     </div>
     <div class="bg-young-spotlight" id="youngSpotlight">
-        <img src="images/profile%20pictures/Profile%20Picture%2003%20(young).png" alt="Young Yasser Spotlight" loading="eager">
+        <img src="images/profile%20pictures/Profile%20Picture%2003%20(young).png" alt="Young Yasser Spotlight">
     </div>
 
     <!-- CURSOR & PROGRESS -->
@@ -2233,11 +1780,12 @@
             <div class="hero-pre">Riyadh, Saudi Arabia · Since 1997</div>
             <div class="hero-role-block">
                 <span class="hero-role-static">Senior</span>
-                <div class="hero-role-cycle" id="cycleBlock">
-                    <span class="cycle-word active">Designer.</span>
-                    <span class="cycle-word">Thinker.</span>
-                    <span class="cycle-word">Leader.</span>
-                    <span class="cycle-word">Visionary.</span>
+<div class="hero-role-cycle" id="cycleBlock">
+    <span class="cycle-word active">Designer.</span>
+    <span class="cycle-word">Thinker.</span>
+    <span class="cycle-word">Leader.</span>
+    <span class="cycle-word">Visionary.</span>
+</div>
                 </div>
             </div>
         </div>
@@ -2282,7 +1830,7 @@
 
     <!-- EXPERTISE -->
     <section id="expertise" class="s-pad">
-        <div class="expertise-intro"><div><div class="eyebrow reveal">Disciplines</div><h2 class="expertise-headline reveal">What I<br/><em>bring.</em></h2></div><div class="expertise-hint reveal">Swipe → explore</div></div>
+        <div class="expertise-intro"><div><div class="eyebrow reveal">Disciplines</div><h2 class="expertise-headline reveal">What I<br/><em>bring.</em></h2></div><div class="expertise-hint reveal">Drag → explore</div></div>
         <div class="cards-outer"><div class="cards-rail" id="cardsRail">
             <div class="exp-card"><div class="exp-num">01</div><i class="bi bi-shield-check exp-icon"></i><div class="exp-title">Brand Identity</div><div class="exp-desc">Building visual systems from scratch — mark, palette, typography, motion, application. Identities that hold across every touchpoint for years.</div></div>
             <div class="exp-card"><div class="exp-num">02</div><i class="bi bi-stars exp-icon"></i><div class="exp-title">Creative Direction</div><div class="exp-desc">Leading campaigns from brief to delivery. Setting standards, directing teams, owning quality. The creative anchor every agency needs.</div></div>
@@ -2350,7 +1898,7 @@
         <div class="tools-grid"><div><div class="eyebrow reveal">Toolkit</div><h2 class="tools-headline reveal">Software<br/>&amp; Tools</h2><div id="swGroup" class="tools-group"></div><div id="aiGroup" class="tools-group"></div></div><div class="tools-deco reveal-left">Y</div></div>
     </section>
 
-    <!-- CLIENTS (improved fallback with text until image loads) -->
+    <!-- CLIENTS (original fallback) -->
     <section id="clients"><div class="clients-head"><div><div class="eyebrow reveal">Clients</div><h2 class="clients-headline reveal">Brands I've<br/><em>shaped.</em></h2></div><div class="clients-count reveal">20+ organizations across KSA</div></div><div class="marquee-wrap"><div class="marquee-row"><div class="marquee-track" id="mq1"></div></div><div class="marquee-row"><div class="marquee-track rev" id="mq2"></div></div></div></section>
 
     <!-- CONTACT -->
@@ -2375,9 +1923,6 @@
     </div>
 
     <script>
-        // Refined detection: fine pointer (mouse/trackpad) vs touch
-        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
         // ========== DATA ==========
         const PROJECTS = [
             { n: "Burgerizzr Brand Identity", c: "Branding", h: 340, y: "2015" },
@@ -2440,110 +1985,60 @@
         const $ = id => document.getElementById(id);
         const $$ = sel => document.querySelectorAll(sel);
 
-        // --- SOFT SPOTLIGHT (works with mouse on desktop, touch on phone) ---
+        // --- SOFT SPOTLIGHT ---
         const spotlight = document.getElementById('youngSpotlight');
-        const spotlightRadius = isFinePointer ? 180 : 200;
-        const feather = isFinePointer ? 35 : 45;
-
-        function setSpotlightMask(x, y) {
-            if (!spotlight) return;
-            const maskValue = `radial-gradient(circle ${spotlightRadius}px at ${x}px ${y}px, black 0%, black ${spotlightRadius - feather}px, transparent ${spotlightRadius}px)`;
+        const radius = 180;
+        const feather = 35;
+        function updateSpotlight(e) {
+            const x = e.clientX, y = e.clientY;
+            const maskValue = `radial-gradient(circle ${radius}px at ${x}px ${y}px, black 0%, black ${radius - feather}px, transparent ${radius}px)`;
             spotlight.style.webkitMask = maskValue;
             spotlight.style.mask = maskValue;
         }
-
-        function clearSpotlightMask() {
-            if (!spotlight) return;
+        document.body.addEventListener('mousemove', updateSpotlight);
+        document.body.addEventListener('mouseleave', () => {
             spotlight.style.webkitMask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
             spotlight.style.mask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
-        }
+        });
+        spotlight.style.webkitMask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
+        spotlight.style.mask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
 
-        if (isFinePointer) {
-            // Mouse spotlight
-            document.body.addEventListener('mousemove', e => setSpotlightMask(e.clientX, e.clientY));
-            document.body.addEventListener('mouseleave', clearSpotlightMask);
-            clearSpotlightMask();
-        } else {
-            // Touch spotlight: show while touching, fade out quickly after release
-            let touchActive = false;
-            document.body.addEventListener('touchstart', e => {
-                if (e.touches.length === 1) {
-                    touchActive = true;
-                    setSpotlightMask(e.touches[0].clientX, e.touches[0].clientY);
-                }
-            }, { passive: true });
-            document.body.addEventListener('touchmove', e => {
-                if (touchActive && e.touches.length === 1) {
-                    setSpotlightMask(e.touches[0].clientX, e.touches[0].clientY);
-                }
-            }, { passive: true });
-            document.body.addEventListener('touchend', () => {
-                touchActive = false;
-                clearSpotlightMask();
-            });
-            document.body.addEventListener('touchcancel', () => {
-                touchActive = false;
-                clearSpotlightMask();
-            });
-        }
-
-        // --- CURSOR (desktop only) ---
+        // --- CURSOR ---
         const dot = document.getElementById('cursor-dot');
         const ring = document.getElementById('cursor-ring');
         let mx = 0, my = 0, rx = 0, ry = 0;
-
-        if (isFinePointer && dot && ring) {
-            document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-            function animCursor() {
-                rx += (mx - rx) * 0.12;
-                ry += (my - ry) * 0.12;
-                dot.style.left = mx + 'px';
-                dot.style.top = my + 'px';
-                ring.style.left = rx + 'px';
-                ring.style.top = ry + 'px';
-                requestAnimationFrame(animCursor);
-            }
-            animCursor();
-            document.querySelectorAll('a, button, .grid-item, .exp-card, .roulette-btn, .logo-chip').forEach(el => {
-                el.addEventListener('mouseenter', () => document.body.classList.add('hover-active'));
-                el.addEventListener('mouseleave', () => document.body.classList.remove('hover-active'));
-            });
-        } else {
-            if (dot) dot.style.display = 'none';
-            if (ring) ring.style.display = 'none';
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+        function animCursor() {
+            rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+            dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            requestAnimationFrame(animCursor);
         }
+        animCursor();
+        document.querySelectorAll('a, button, .grid-item, .exp-card, .roulette-btn, .logo-chip').forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('hover-active'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('hover-active'));
+        });
 
         // --- NAV ---
         const navEl = document.getElementById('nav'), burger = document.getElementById('burger'), mobMenu = document.getElementById('mobileMenu');
         window.addEventListener('scroll', () => navEl.classList.toggle('solid', window.scrollY > 40), { passive: true });
         burger.addEventListener('click', () => {
-            burger.classList.toggle('open');
-            mobMenu.classList.toggle('open');
+            burger.classList.toggle('open'); mobMenu.classList.toggle('open');
             if (mobMenu.classList.contains('open')) [...mobMenu.querySelectorAll('a')].forEach((a, i) => a.style.transitionDelay = `${i * 0.08 + 0.1}s`);
-            else [...mobMenu.querySelectorAll('a')].forEach(a => a.style.transitionDelay = '0s');
-            document.body.style.overflow = mobMenu.classList.contains('open') ? 'hidden' : '';
         });
-        function closeMenu() {
-            burger.classList.remove('open');
-            mobMenu.classList.remove('open');
-            [...mobMenu.querySelectorAll('a')].forEach(a => a.style.transitionDelay = '0s');
-            document.body.style.overflow = '';
-        }
+        function closeMenu() { burger.classList.remove('open'); mobMenu.classList.remove('open'); }
 
         // --- SCROLL PROGRESS ---
         const prog = document.getElementById('scroll-progress');
-        window.addEventListener('scroll', () => {
-            const h = document.documentElement.scrollHeight - window.innerHeight;
-            prog.style.width = (window.scrollY / h * 100) + '%';
-        }, { passive: true });
+        window.addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - window.innerHeight; prog.style.width = (window.scrollY / h * 100) + '%'; }, { passive: true });
 
         // --- CYCLE WORDS ---
         const cycleWords = document.querySelectorAll('.cycle-word'); let ci = 0;
         setInterval(() => {
             cycleWords[ci].classList.remove('active'); cycleWords[ci].classList.add('exit');
             const prev = ci; ci = (ci + 1) % cycleWords.length;
-            cycleWords[ci].classList.add('active');
-            setTimeout(() => cycleWords[prev].classList.remove('exit'), 800);
+            cycleWords[ci].classList.add('active'); setTimeout(() => cycleWords[prev].classList.remove('exit'), 800);
         }, 2400);
 
         // --- TICKER ---
@@ -2554,9 +2049,7 @@
         });
 
         // --- REVEAL OBSERVER ---
-        const revObs = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
-        }, { threshold: 0.15 });
+        const revObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } }); }, { threshold: 0.15 });
         document.querySelectorAll('.reveal, .reveal-left').forEach(el => revObs.observe(el));
 
         // --- COUNTERS ---
@@ -2569,23 +2062,14 @@
             };
             requestAnimationFrame(step);
         }
-        const cntObs = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { const from = +(e.target.dataset.from || 0); countUp(e.target, from, +e.target.dataset.to); cntObs.unobserve(e.target); } });
-        }, { threshold: 0.5 });
+        const cntObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { const from = +(e.target.dataset.from || 0); countUp(e.target, from, +e.target.dataset.to); cntObs.unobserve(e.target); } }); }, { threshold: 0.5 });
         document.querySelectorAll('.count').forEach(el => cntObs.observe(el));
 
         // --- CARDS DRAG ---
         const rail = document.getElementById('cardsRail'); let drag = false, startX2, scrollL;
-        function startDrag(clientX) { drag = true; startX2 = clientX - rail.getBoundingClientRect().left; scrollL = rail.scrollLeft; rail.style.cursor = 'grabbing'; }
-        function moveDrag(clientX) { if (!drag) return; const dx = clientX - rail.getBoundingClientRect().left - startX2; rail.scrollLeft = scrollL - dx; }
-        function endDrag() { drag = false; rail.style.cursor = isFinePointer ? 'grab' : 'auto'; }
-        rail.addEventListener('mousedown', e => { e.preventDefault(); startDrag(e.pageX); });
-        ['mouseup', 'mouseleave'].forEach(ev => rail.addEventListener(ev, endDrag));
-        rail.addEventListener('mousemove', e => { if (drag) e.preventDefault(); moveDrag(e.pageX); });
-        rail.addEventListener('touchstart', e => { if (e.touches.length === 1) startDrag(e.touches[0].clientX); }, { passive: false });
-        rail.addEventListener('touchmove', e => { if (drag && e.touches.length === 1) moveDrag(e.touches[0].clientX); }, { passive: false });
-        rail.addEventListener('touchend', endDrag);
-        rail.addEventListener('touchcancel', endDrag);
+        rail.addEventListener('mousedown', e => { drag = true; startX2 = e.pageX - rail.offsetLeft; scrollL = rail.scrollLeft; });
+        ['mouseup', 'mouseleave'].forEach(ev => rail.addEventListener(ev, () => drag = false));
+        rail.addEventListener('mousemove', e => { if (!drag) return; e.preventDefault(); rail.scrollLeft = scrollL - (e.pageX - rail.offsetLeft - startX2); });
         const cardObs = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), i * 80); cardObs.unobserve(e.target); } }); }, { threshold: 0.15 });
         document.querySelectorAll('.exp-card').forEach(c => cardObs.observe(c));
 
@@ -2608,21 +2092,13 @@
             const overlay = document.createElement('div'); overlay.className = 'grid-overlay'; overlay.innerHTML = `<div class="grid-name">${p.n}</div><div class="grid-cat">${p.c} · ${p.y}</div>`;
             item.appendChild(img); item.appendChild(overlay);
             item.addEventListener('click', (e) => { e.stopPropagation(); openLB(img.src, p.n, `${p.c} · ${p.y}`, idx); });
-            if (!isFinePointer) {
-                item.addEventListener('touchstart', () => item.classList.add('tapped'), { passive: true });
-                item.addEventListener('touchend', () => setTimeout(() => item.classList.remove('tapped'), 400));
-                item.addEventListener('touchcancel', () => item.classList.remove('tapped'));
-            }
             colEl.appendChild(item);
-            setTimeout(() => {
-                const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } }); }, { threshold: 0.08 });
-                observer.observe(item);
-            }, i * 40);
+            setTimeout(() => { const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } }); }, { threshold: 0.08 }); observer.observe(item); }, i * 40);
             document.getElementById('projectTotal').textContent = renderedIndices.size;
         }
         function buildGrid() {
-            ['col1','col2','col3'].forEach(id => { const col = document.getElementById(id); if (col) col.innerHTML = ''; });
-            renderedIndices.clear(); const show = PROJECTS.slice(0, PER_PAGE); show.forEach((p,i) => addItem(p,i));
+            ['col1','col2','col3'].forEach(id => { const col = document.getElementById(id); if (col) col.innerHTML = ''; }); renderedIndices.clear();
+            const show = PROJECTS.slice(0, PER_PAGE); show.forEach((p, i) => addItem(p, i));
             document.getElementById('loadMore').style.display = PROJECTS.length > renderedIndices.size ? 'inline-flex' : 'none';
             document.getElementById('projectTotal').textContent = PROJECTS.length;
         }
@@ -2641,10 +2117,11 @@
             if (!target) {
                 const currentRendered = renderedIndices.size;
                 if (currentRendered < PROJECTS.length) {
+                    const needed = idx + 1 - currentRendered; const batchSize = 4;
                     const loadInterval = setInterval(() => {
                         const remaining = PROJECTS.length - renderedIndices.size;
                         if (remaining <= 0 || renderedIndices.has(idx)) { clearInterval(loadInterval); setTimeout(pickRandomProject, 150); return; }
-                        const toLoad = Math.min(4, remaining);
+                        const toLoad = Math.min(batchSize, remaining);
                         for (let i = 0; i < toLoad; i++) { const nextIdx = renderedIndices.size; if (nextIdx < PROJECTS.length) addItem(PROJECTS[nextIdx], nextIdx); }
                         if (renderedIndices.has(idx)) { clearInterval(loadInterval); setTimeout(pickRandomProject, 150); }
                     }, 80);
@@ -2666,14 +2143,12 @@
         // --- TIMELINE ---
         const tlLeft = document.getElementById('tlLeft'), tlRight = document.getElementById('tlRight'), tlPath = document.getElementById('tlPath');
         TIMELINE.forEach((item) => {
-            const el = document.createElement('div'); el.className = item.side === 'l' ? 'tl-item' : 'tl-item-r';
-            el.innerHTML = `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`;
-            if (item.side === 'l') tlLeft.appendChild(el); else tlRight.appendChild(el);
+            const lEl = document.createElement('div'); lEl.className = 'tl-item'; if (item.side === 'l') lEl.innerHTML = `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`; tlLeft.appendChild(lEl);
+            const rEl = document.createElement('div'); rEl.className = 'tl-item-r'; if (item.side === 'r') rEl.innerHTML = `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`; tlRight.appendChild(rEl);
         });
         function updateTimeline() {
             const sec = document.getElementById('timeline'); const rect = sec.getBoundingClientRect(); const total = sec.offsetHeight;
-            const p = Math.max(0, Math.min(1, (-rect.top + window.innerHeight * 0.55) / total));
-            tlPath.style.strokeDashoffset = 3000 - 3000 * p;
+            const p = Math.max(0, Math.min(1, (-rect.top + window.innerHeight * 0.55) / total)); tlPath.style.strokeDashoffset = 3000 - 3000 * p;
             document.querySelectorAll('.tl-item, .tl-item-r').forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle('lit', r.top < window.innerHeight * 0.7); });
         }
         window.addEventListener('scroll', updateTimeline, { passive: true }); updateTimeline();
@@ -2687,32 +2162,28 @@
         makeGroup('swGroup', 'Design Software', SW_TOOLS); makeGroup('aiGroup', 'AI Tools', AI_TOOLS);
         const toolObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.tool-tag').forEach(t => t.classList.add('in')); toolObs.unobserve(e.target); } }); }, { threshold: 0.2 }); toolObs.observe(document.getElementById('tools'));
 
-        // --- CLIENTS MARQUEE (touch to pause) ---
+        // --- CLIENTS MARQUEE (original fallback) ---
         function fillLogoMarquee(id, logos) {
             const track = document.getElementById(id); track.innerHTML = '';
             const doubled = [...logos, ...logos];
             doubled.forEach(file => {
                 const chip = document.createElement('div'); chip.className = 'logo-chip';
                 const plate = document.createElement('div'); plate.className = 'logo-plate';
-                const fallbackText = document.createElement('span'); fallbackText.className = 'logo-fallback'; fallbackText.textContent = file.replace(/\.png$/i, '');
-                const img = document.createElement('img'); img.src = 'images/clients/' + encodeURI(file); img.alt = file.replace(/\.png$/i, ''); img.loading = 'lazy';
-                img.onload = () => img.classList.add('loaded');
-                img.onerror = () => img.style.display = 'none';
-                plate.appendChild(img); plate.appendChild(fallbackText);
-                chip.appendChild(plate); track.appendChild(chip);
+                const img = document.createElement('img');
+                img.src = 'images/clients/' + encodeURI(file);
+                img.alt = file.replace(/\.png$/i, '');
+                img.loading = 'lazy';
+                img.onerror = () => { chip.style.display = 'none'; };
+                plate.appendChild(img);
+                chip.appendChild(plate);
+                track.appendChild(chip);
             });
         }
         fillLogoMarquee('mq1', CLIENT_LOGOS);
         fillLogoMarquee('mq2', [...CLIENT_LOGOS].reverse());
 
-        // Toggle pause on tap/click for each marquee track
-        document.querySelectorAll('.marquee-track').forEach(track => {
-            track.addEventListener('click', () => track.classList.toggle('paused'));
-            track.addEventListener('touchend', (e) => { e.preventDefault(); track.classList.toggle('paused'); });
-        });
-
         // --- PROCESS ---
-        const psObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { $$('.process-step').forEach((s,i) => setTimeout(() => s.classList.add('in'), i * 110)); psObs.disconnect(); } }); }, { threshold: 0.15 }); if ($('process')) psObs.observe($('process'));
+        const psObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { $$('.process-step').forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 110)); psObs.disconnect(); } }); }, { threshold: 0.15 }); if ($('process')) psObs.observe($('process'));
 
         // --- DIVIDERS ---
         ['div1','div2'].forEach(id => { const el = $(id); if (!el) return; const o = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }); }, { threshold: 0.5 }); o.observe(el); });
@@ -2725,10 +2196,10 @@
         function updateActiveNav() { let current = ''; sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.5) current = id; }); navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current}`)); }
         window.addEventListener('scroll', updateActiveNav, { passive: true });
 
-        // --- SIDE LABEL (desktop only) ---
+        // --- SIDE LABEL ---
         const sideLabel = $('sideLabel'); const sectionLabels = { hero:'Senior Designer · Riyadh', about:'About Yasser', expertise:'Disciplines', process:'The Process', work:'Selected Work', timeline:'27 Years', tools:'Toolkit', clients:'Clients', contact:'Get in Touch' };
-        function updateSideLabel() { if (!isFinePointer || window.innerWidth <= 960) { if (sideLabel) sideLabel.style.display = 'none'; return; } if (sideLabel) sideLabel.style.display = ''; let current = 'hero'; sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id; }); if (sideLabel) sideLabel.textContent = sectionLabels[current] || ''; }
-        window.addEventListener('scroll', updateSideLabel, { passive: true }); window.addEventListener('resize', updateSideLabel);
+        function updateSideLabel() { let current = 'hero'; sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id; }); if (sideLabel) sideLabel.textContent = sectionLabels[current] || ''; }
+        window.addEventListener('scroll', updateSideLabel, { passive: true });
 
         // --- PARALLAX ---
         const heroOrb = document.querySelector('.hero-orb'), heroTitles = document.querySelector('.hero-titles');
@@ -2736,7 +2207,7 @@
         window.addEventListener('scroll', updateParallax, { passive: true });
 
         // --- YEAR STRIP ---
-        function updateYearStrip() { const yearEls = $$('.hero-year-num'); const p = Math.min(window.scrollY / (window.innerHeight * 0.8), 1); const activeIdx = Math.min(Math.floor(p * yearEls.length), yearEls.length - 1); yearEls.forEach((el,i) => el.classList.toggle('hero-year-active', i === yearEls.length - 1 - activeIdx)); }
+        function updateYearStrip() { const yearEls = $$('.hero-year-num'); const p = Math.min(window.scrollY / (window.innerHeight * 0.8), 1); const activeIdx = Math.min(Math.floor(p * yearEls.length), yearEls.length - 1); yearEls.forEach((el, i) => el.classList.toggle('hero-year-active', i === yearEls.length - 1 - activeIdx)); }
         window.addEventListener('scroll', updateYearStrip, { passive: true });
 
         // --- LIGHTBOX ---
@@ -2745,28 +2216,17 @@
         const lb = $('lb'), lbImg = $('lb-img'), lbTitleEl = $('lb-title'), lbMetaEl = $('lb-meta');
         function openLB(src, title, meta, idx) { buildLBItems(); lbCurrent = lbItems.findIndex(it => it.idx === idx); if (lbCurrent < 0) lbCurrent = 0; showLBItem(lbCurrent); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
         function showLBItem(i) { const item = lbItems[i]; if (!item) return; lbImg.style.opacity = '0'; lbImg.style.transform = 'scale(0.97)'; setTimeout(() => { lbImg.src = item.src; lbTitleEl.textContent = item.name; lbMetaEl.textContent = item.meta; lbImg.onerror = () => { lbImg.src = makeSVG(600, 400, item.name, item.idx); }; lbImg.style.transition = 'opacity .4s var(--ease), transform .4s var(--ease)'; lbImg.style.opacity = '1'; lbImg.style.transform = 'scale(1)'; }, 150); $('lb-prev').style.opacity = i > 0 ? '1' : '0.2'; $('lb-next').style.opacity = i < lbItems.length - 1 ? '1' : '0.2'; }
-        function closeLB() { lb.classList.remove('open'); document.body.style.overflow = ''; }
-        $('lb-close').addEventListener('click', closeLB); lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
-        $('lb-prev').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } });
-        $('lb-next').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } });
+        $('lb-close').addEventListener('click', closeLB); lb.addEventListener('click', e => { if (e.target === lb) closeLB(); }); $('lb-prev').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } }); $('lb-next').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } });
         document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft' && lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } if (e.key === 'ArrowRight' && lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } });
         let lbTouchX = 0; lb.addEventListener('touchstart', e => { lbTouchX = e.touches[0].clientX; }, { passive: true }); lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - lbTouchX; if (Math.abs(dx) > 50) { if (dx < 0 && lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } if (dx > 0 && lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } } }, { passive: true });
+        function closeLB() { lb.classList.remove('open'); document.body.style.overflow = ''; }
 
-        // --- BUTTON HOVER PARALLAX (desktop only) ---
-        if (isFinePointer) {
-            $$('.hero-cta, .load-more-btn, #back-top, .roulette-btn').forEach(btn => {
-                btn.addEventListener('mousemove', e => { const rect = btn.getBoundingClientRect(); const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2; btn.style.transform = `translate(${(e.clientX - cx)*0.25}px, ${(e.clientY - cy)*0.25}px)`; });
-                btn.addEventListener('mouseleave', () => btn.style.transform = '');
-            });
-        }
-
-        // --- KEYBOARD SHORTCUT ---
-        document.addEventListener('keydown', (e) => { if (e.key === 'r' || e.key === 'R') { if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input, textarea')) { e.preventDefault(); pickRandomProject(); } } });
+        // --- BUTTON HOVER PARALLAX ---
+        $$('.hero-cta, .load-more-btn, #back-top, .roulette-btn').forEach(btn => { btn.addEventListener('mousemove', e => { const rect = btn.getBoundingClientRect(); const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2; const dx = (e.clientX - cx) * 0.25, dy = (e.clientY - cy) * 0.25; btn.style.transform = `translate(${dx}px, ${dy}px)`; }); btn.addEventListener('mouseleave', () => btn.style.transform = ''); });
 
         // --- INIT ---
-        buildGrid();
-        setTimeout(() => { $$('.reveal, .reveal-left').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight * 0.95) el.classList.add('in'); }); }, 120);
-        updateActiveNav(); updateSideLabel();
+        buildGrid(); setTimeout(() => { $$('.reveal, .reveal-left').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight * 0.95) el.classList.add('in'); }); }, 120); updateActiveNav(); updateSideLabel();
+        document.addEventListener('keydown', (e) => { if (e.key === 'r' || e.key === 'R') { if (!e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); pickRandomProject(); } } });
     </script>
 </body>
 </html>
