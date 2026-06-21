@@ -72,14 +72,12 @@
             touch-action: manipulation;
         }
 
-        /* Only hide native cursor on devices with fine pointers (desktop) */
         @media (hover: hover) and (pointer: fine) {
             body {
                 cursor: none;
             }
         }
 
-        /* On touch devices, show native cursor and hide custom cursor */
         @media (hover: none) and (pointer: coarse) {
             body {
                 cursor: auto;
@@ -88,15 +86,10 @@
             #cursor-ring {
                 display: none !important;
             }
-            /* Disable spotlight on mobile for performance */
-            .bg-young-spotlight {
-                display: none !important;
-            }
-            /* Hide side label on small screens */
+            /* Spotlight stays visible, controlled by touch */
             .side-label {
                 display: none !important;
             }
-            /* Make hover-reliant overlays work via active/tap */
             .grid-overlay {
                 transition: opacity .25s;
             }
@@ -108,7 +101,6 @@
             .grid-item.tapped img {
                 transform: scale(1.04);
             }
-            /* Cards rail - remove grab cursor */
             .cards-rail {
                 cursor: auto;
                 -webkit-overflow-scrolling: touch;
@@ -118,7 +110,6 @@
             .cards-rail:active {
                 cursor: auto;
             }
-            /* Ensure buttons are tappable */
             button,
             a,
             .roulette-btn,
@@ -137,7 +128,6 @@
                 min-width: var(--min-tap);
                 -webkit-tap-highlight-color: transparent;
             }
-            /* Active states for touch feedback */
             .roulette-btn:active,
             .load-more-btn:active,
             .hero-cta:active,
@@ -206,7 +196,7 @@
             }
         }
 
-        /* --- SOFT SPOTLIGHT (young image) - desktop only --- */
+        /* --- SOFT SPOTLIGHT (young image) - always visible, controlled by mouse/touch --- */
         .bg-young-spotlight {
             position: fixed;
             top: 0;
@@ -1535,6 +1525,9 @@
             animation-direction: reverse;
             animation-duration: 42s;
         }
+        .marquee-track.paused {
+            animation-play-state: paused;
+        }
         @media (hover: hover) and (pointer: fine) {
             .marquee-wrap:hover .marquee-track {
                 animation-play-state: paused;
@@ -2382,7 +2375,7 @@
     </div>
 
     <script>
-        // Refined detection: only enable cursor/spotlight on devices with fine pointer & hover
+        // Refined detection: fine pointer (mouse/trackpad) vs touch
         const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
         // ========== DATA ==========
@@ -2447,44 +2440,60 @@
         const $ = id => document.getElementById(id);
         const $$ = sel => document.querySelectorAll(sel);
 
-        // --- SOFT SPOTLIGHT (desktop with fine pointer only) ---
+        // --- SOFT SPOTLIGHT (works with mouse on desktop, touch on phone) ---
         const spotlight = document.getElementById('youngSpotlight');
-        const radius = 180;
-        const feather = 35;
+        const spotlightRadius = isFinePointer ? 180 : 200;
+        const feather = isFinePointer ? 35 : 45;
 
-        if (isFinePointer && spotlight) {
-            function updateSpotlight(e) {
-                const x = e.clientX,
-                    y = e.clientY;
-                const maskValue =
-                    `radial-gradient(circle ${radius}px at ${x}px ${y}px, black 0%, black ${radius - feather}px, transparent ${radius}px)`;
-                spotlight.style.webkitMask = maskValue;
-                spotlight.style.mask = maskValue;
-            }
-            document.body.addEventListener('mousemove', updateSpotlight);
-            document.body.addEventListener('mouseleave', () => {
-                spotlight.style.webkitMask =
-                    'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
-                spotlight.style.mask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
-            });
+        function setSpotlightMask(x, y) {
+            if (!spotlight) return;
+            const maskValue = `radial-gradient(circle ${spotlightRadius}px at ${x}px ${y}px, black 0%, black ${spotlightRadius - feather}px, transparent ${spotlightRadius}px)`;
+            spotlight.style.webkitMask = maskValue;
+            spotlight.style.mask = maskValue;
+        }
+
+        function clearSpotlightMask() {
+            if (!spotlight) return;
             spotlight.style.webkitMask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
             spotlight.style.mask = 'radial-gradient(circle 0px at 0% 0%, transparent 0%, transparent 100%)';
-        } else if (spotlight) {
-            spotlight.style.display = 'none';
+        }
+
+        if (isFinePointer) {
+            // Mouse spotlight
+            document.body.addEventListener('mousemove', e => setSpotlightMask(e.clientX, e.clientY));
+            document.body.addEventListener('mouseleave', clearSpotlightMask);
+            clearSpotlightMask();
+        } else {
+            // Touch spotlight: show while touching, fade out quickly after release
+            let touchActive = false;
+            document.body.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) {
+                    touchActive = true;
+                    setSpotlightMask(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            document.body.addEventListener('touchmove', e => {
+                if (touchActive && e.touches.length === 1) {
+                    setSpotlightMask(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            document.body.addEventListener('touchend', () => {
+                touchActive = false;
+                clearSpotlightMask();
+            });
+            document.body.addEventListener('touchcancel', () => {
+                touchActive = false;
+                clearSpotlightMask();
+            });
         }
 
         // --- CURSOR (desktop only) ---
         const dot = document.getElementById('cursor-dot');
         const ring = document.getElementById('cursor-ring');
-        let mx = 0,
-            my = 0,
-            rx = 0,
-            ry = 0;
+        let mx = 0, my = 0, rx = 0, ry = 0;
 
         if (isFinePointer && dot && ring) {
-            document.addEventListener('mousemove', e => { mx = e.clientX;
-                my = e.clientY; });
-
+            document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
             function animCursor() {
                 rx += (mx - rx) * 0.12;
                 ry += (my - ry) * 0.12;
@@ -2495,7 +2504,6 @@
                 requestAnimationFrame(animCursor);
             }
             animCursor();
-
             document.querySelectorAll('a, button, .grid-item, .exp-card, .roulette-btn, .logo-chip').forEach(el => {
                 el.addEventListener('mouseenter', () => document.body.classList.add('hover-active'));
                 el.addEventListener('mouseleave', () => document.body.classList.remove('hover-active'));
@@ -2506,19 +2514,15 @@
         }
 
         // --- NAV ---
-        const navEl = document.getElementById('nav'),
-            burger = document.getElementById('burger'),
-            mobMenu = document.getElementById('mobileMenu');
+        const navEl = document.getElementById('nav'), burger = document.getElementById('burger'), mobMenu = document.getElementById('mobileMenu');
         window.addEventListener('scroll', () => navEl.classList.toggle('solid', window.scrollY > 40), { passive: true });
         burger.addEventListener('click', () => {
             burger.classList.toggle('open');
             mobMenu.classList.toggle('open');
-            if (mobMenu.classList.contains('open')) [...mobMenu.querySelectorAll('a')].forEach((a, i) => a.style
-                .transitionDelay = `${i * 0.08 + 0.1}s`);
+            if (mobMenu.classList.contains('open')) [...mobMenu.querySelectorAll('a')].forEach((a, i) => a.style.transitionDelay = `${i * 0.08 + 0.1}s`);
             else [...mobMenu.querySelectorAll('a')].forEach(a => a.style.transitionDelay = '0s');
             document.body.style.overflow = mobMenu.classList.contains('open') ? 'hidden' : '';
         });
-
         function closeMenu() {
             burger.classList.remove('open');
             mobMenu.classList.remove('open');
@@ -2534,13 +2538,10 @@
         }, { passive: true });
 
         // --- CYCLE WORDS ---
-        const cycleWords = document.querySelectorAll('.cycle-word');
-        let ci = 0;
+        const cycleWords = document.querySelectorAll('.cycle-word'); let ci = 0;
         setInterval(() => {
-            cycleWords[ci].classList.remove('active');
-            cycleWords[ci].classList.add('exit');
-            const prev = ci;
-            ci = (ci + 1) % cycleWords.length;
+            cycleWords[ci].classList.remove('active'); cycleWords[ci].classList.add('exit');
+            const prev = ci; ci = (ci + 1) % cycleWords.length;
             cycleWords[ci].classList.add('active');
             setTimeout(() => cycleWords[prev].classList.remove('exit'), 800);
         }, 2400);
@@ -2548,16 +2549,13 @@
         // --- TICKER ---
         const tickerTrack = document.getElementById('tickerTrack');
         [...TICKER_ITEMS, ...TICKER_ITEMS].forEach(t => {
-            const div = document.createElement('div');
-            div.className = 'ticker-item';
-            div.innerHTML = `${t}<span class="ticker-dot"></span>`;
-            tickerTrack.appendChild(div);
+            const div = document.createElement('div'); div.className = 'ticker-item';
+            div.innerHTML = `${t}<span class="ticker-dot"></span>`; tickerTrack.appendChild(div);
         });
 
         // --- REVEAL OBSERVER ---
         const revObs = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in');
-                    revObs.unobserve(e.target); } });
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
         }, { threshold: 0.15 });
         document.querySelectorAll('.reveal, .reveal-left').forEach(el => revObs.observe(el));
 
@@ -2567,113 +2565,49 @@
             const step = ts => {
                 const p = Math.min((ts - start) / dur, 1);
                 const v = Math.floor(from + (to - from) * (1 - Math.pow(1 - p, 3)));
-                el.textContent = v;
-                if (p < 1) requestAnimationFrame(step);
-                else el.textContent = to;
+                el.textContent = v; if (p < 1) requestAnimationFrame(step); else el.textContent = to;
             };
             requestAnimationFrame(step);
         }
         const cntObs = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { const from = +(e.target.dataset.from || 0);
-                    countUp(e.target, from, +e.target.dataset.to);
-                    cntObs.unobserve(e.target); } });
+            entries.forEach(e => { if (e.isIntersecting) { const from = +(e.target.dataset.from || 0); countUp(e.target, from, +e.target.dataset.to); cntObs.unobserve(e.target); } });
         }, { threshold: 0.5 });
         document.querySelectorAll('.count').forEach(el => cntObs.observe(el));
 
-        // --- CARDS DRAG (mouse + touch) ---
-        const rail = document.getElementById('cardsRail');
-        let drag = false,
-            startX2, scrollL;
-
-        function startDrag(clientX) {
-            drag = true;
-            startX2 = clientX - rail.getBoundingClientRect().left;
-            scrollL = rail.scrollLeft;
-            rail.style.cursor = 'grabbing';
-        }
-
-        function moveDrag(clientX) {
-            if (!drag) return;
-            const dx = clientX - rail.getBoundingClientRect().left - startX2;
-            rail.scrollLeft = scrollL - dx;
-        }
-
-        function endDrag() {
-            drag = false;
-            rail.style.cursor = isFinePointer ? 'grab' : 'auto';
-        }
-
-        rail.addEventListener('mousedown', e => { e.preventDefault();
-            startDrag(e.pageX); });
+        // --- CARDS DRAG ---
+        const rail = document.getElementById('cardsRail'); let drag = false, startX2, scrollL;
+        function startDrag(clientX) { drag = true; startX2 = clientX - rail.getBoundingClientRect().left; scrollL = rail.scrollLeft; rail.style.cursor = 'grabbing'; }
+        function moveDrag(clientX) { if (!drag) return; const dx = clientX - rail.getBoundingClientRect().left - startX2; rail.scrollLeft = scrollL - dx; }
+        function endDrag() { drag = false; rail.style.cursor = isFinePointer ? 'grab' : 'auto'; }
+        rail.addEventListener('mousedown', e => { e.preventDefault(); startDrag(e.pageX); });
         ['mouseup', 'mouseleave'].forEach(ev => rail.addEventListener(ev, endDrag));
-        rail.addEventListener('mousemove', e => { if (drag) e.preventDefault();
-            moveDrag(e.pageX); });
-
-        rail.addEventListener('touchstart', e => {
-            if (e.touches.length === 1) {
-                startDrag(e.touches[0].clientX);
-            }
-        }, { passive: false });
-        rail.addEventListener('touchmove', e => {
-            if (drag && e.touches.length === 1) {
-                moveDrag(e.touches[0].clientX);
-            }
-        }, { passive: false });
+        rail.addEventListener('mousemove', e => { if (drag) e.preventDefault(); moveDrag(e.pageX); });
+        rail.addEventListener('touchstart', e => { if (e.touches.length === 1) startDrag(e.touches[0].clientX); }, { passive: false });
+        rail.addEventListener('touchmove', e => { if (drag && e.touches.length === 1) moveDrag(e.touches[0].clientX); }, { passive: false });
         rail.addEventListener('touchend', endDrag);
         rail.addEventListener('touchcancel', endDrag);
-
-        const cardObs = new IntersectionObserver(entries => {
-            entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'),
-                        i * 80);
-                    cardObs.unobserve(e.target); } });
-        }, { threshold: 0.15 });
+        const cardObs = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), i * 80); cardObs.unobserve(e.target); } }); }, { threshold: 0.15 });
         document.querySelectorAll('.exp-card').forEach(c => cardObs.observe(c));
 
         // --- SVG PLACEHOLDER ---
         function makeSVG(w, h, name, idx) {
-            const palettes = [
-                ['1c1a13', 'c9a84c'],
-                ['131318', '6b6b8a'],
-                ['131a13', '5a8a5a'],
-                ['1a1313', '8a5a5a'],
-                ['13181a', '4a7a8a'],
-                ['1a1318', '8a4a7a']
-            ];
-            const [bg, ac] = palettes[idx % palettes.length];
-            const safeN = name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+            const palettes = [['1c1a13','c9a84c'],['131318','6b6b8a'],['131a13','5a8a5a'],['1a1313','8a5a5a'],['13181a','4a7a8a'],['1a1318','8a4a7a']];
+            const [bg, ac] = palettes[idx % palettes.length]; const safeN = name.replace(/&/g,'&amp;').replace(/</g,'&lt;');
             return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'%3E%3Crect width='${w}' height='${h}' fill='%23${bg}'/%3E%3Crect x='${w*.08}' y='${h*.08}' width='${w*.35}' height='1' fill='%23${ac}' opacity='.4'/%3E%3Ctext x='${w*.08}' y='${h*.5}' fill='%23${ac}' font-family='Georgia,serif' font-size='${Math.min(h*.08,22)}' font-style='italic' opacity='.25'%3E${encodeURIComponent(safeN)}%3C/text%3E%3C/svg%3E`;
         }
 
         // --- GRID ---
-        const renderedIndices = new Set();
-        const PER_PAGE = 12;
-
+        const renderedIndices = new Set(); const PER_PAGE = 12;
         function addItem(p, i) {
-            const idx = PROJECTS.indexOf(p);
-            if (renderedIndices.has(idx)) return;
-            renderedIndices.add(idx);
-            const colIndex = idx % 3;
-            const colEl = document.getElementById('col' + (colIndex + 1));
-            if (!colEl) return;
-            const item = document.createElement('div');
-            item.className = 'grid-item';
-            item.dataset.idx = idx;
+            const idx = PROJECTS.indexOf(p); if (renderedIndices.has(idx)) return; renderedIndices.add(idx);
+            const colIndex = idx % 3; const colEl = document.getElementById('col' + (colIndex + 1)); if (!colEl) return;
+            const item = document.createElement('div'); item.className = 'grid-item'; item.dataset.idx = idx;
             const imagePath = `images/projects/${String(idx + 1).padStart(2, '0')}.jpg`;
-            const img = document.createElement('img');
-            img.src = imagePath;
-            img.alt = p.n;
-            img.width = 600;
-            img.loading = 'lazy';
-            img.style.background = 'var(--bg3)';
+            const img = document.createElement('img'); img.src = imagePath; img.alt = p.n; img.width = 600; img.loading = 'lazy'; img.style.background = 'var(--bg3)';
             img.onerror = () => { img.src = makeSVG(600, p.h, p.n, idx); };
-            const overlay = document.createElement('div');
-            overlay.className = 'grid-overlay';
-            overlay.innerHTML =
-                `<div class="grid-name">${p.n}</div><div class="grid-cat">${p.c} · ${p.y}</div>`;
-            item.appendChild(img);
-            item.appendChild(overlay);
-            item.addEventListener('click', (e) => { e.stopPropagation();
-                openLB(img.src, p.n, `${p.c} · ${p.y}`, idx); });
+            const overlay = document.createElement('div'); overlay.className = 'grid-overlay'; overlay.innerHTML = `<div class="grid-name">${p.n}</div><div class="grid-cat">${p.c} · ${p.y}</div>`;
+            item.appendChild(img); item.appendChild(overlay);
+            item.addEventListener('click', (e) => { e.stopPropagation(); openLB(img.src, p.n, `${p.c} · ${p.y}`, idx); });
             if (!isFinePointer) {
                 item.addEventListener('touchstart', () => item.classList.add('tapped'), { passive: true });
                 item.addEventListener('touchend', () => setTimeout(() => item.classList.remove('tapped'), 400));
@@ -2681,334 +2615,158 @@
             }
             colEl.appendChild(item);
             setTimeout(() => {
-                const observer = new IntersectionObserver(entries => {
-                    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in');
-                            observer.unobserve(e.target); } });
-                }, { threshold: 0.08 });
+                const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } }); }, { threshold: 0.08 });
                 observer.observe(item);
             }, i * 40);
             document.getElementById('projectTotal').textContent = renderedIndices.size;
         }
-
         function buildGrid() {
-            ['col1', 'col2', 'col3'].forEach(id => { const col = document.getElementById(id); if (col) col.innerHTML =
-                    ''; });
-            renderedIndices.clear();
-            const show = PROJECTS.slice(0, PER_PAGE);
-            show.forEach((p, i) => addItem(p, i));
-            document.getElementById('loadMore').style.display = PROJECTS.length > renderedIndices.size ? 'inline-flex' :
-                'none';
+            ['col1','col2','col3'].forEach(id => { const col = document.getElementById(id); if (col) col.innerHTML = ''; });
+            renderedIndices.clear(); const show = PROJECTS.slice(0, PER_PAGE); show.forEach((p,i) => addItem(p,i));
+            document.getElementById('loadMore').style.display = PROJECTS.length > renderedIndices.size ? 'inline-flex' : 'none';
             document.getElementById('projectTotal').textContent = PROJECTS.length;
         }
         document.getElementById('loadMore').addEventListener('click', () => {
-            const start = renderedIndices.size;
-            const end = Math.min(start + PER_PAGE, PROJECTS.length);
-            const slice = PROJECTS.slice(start, end);
+            const start = renderedIndices.size; const end = Math.min(start + PER_PAGE, PROJECTS.length); const slice = PROJECTS.slice(start, end);
             if (slice.length === 0) { document.getElementById('loadMore').style.display = 'none'; return; }
-            slice.forEach((p, i) => addItem(p, start + i));
-            if (end >= PROJECTS.length) document.getElementById('loadMore').style.display = 'none';
+            slice.forEach((p, i) => addItem(p, start + i)); if (end >= PROJECTS.length) document.getElementById('loadMore').style.display = 'none';
         });
 
         // --- ROULETTE ---
-        const rouletteBtn = document.getElementById('rouletteBtn'),
-            toast = document.getElementById('roulette-toast'),
-            toastName = document.getElementById('toastName'),
-            toastCat = document.getElementById('toastCat'),
-            toastClose = document.getElementById('toastClose');
-        let toastTimer = null;
-
+        const rouletteBtn = document.getElementById('rouletteBtn'), toast = document.getElementById('roulette-toast'), toastName = document.getElementById('toastName'), toastCat = document.getElementById('toastCat'), toastClose = document.getElementById('toastClose'); let toastTimer = null;
         function pickRandomProject() {
             document.querySelectorAll('.grid-item.highlight').forEach(el => el.classList.remove('highlight'));
-            const idx = Math.floor(Math.random() * PROJECTS.length);
-            const p = PROJECTS[idx];
+            const idx = Math.floor(Math.random() * PROJECTS.length); const p = PROJECTS[idx];
             let target = document.querySelector(`.grid-item[data-idx="${idx}"]`);
             if (!target) {
                 const currentRendered = renderedIndices.size;
                 if (currentRendered < PROJECTS.length) {
-                    const needed = idx + 1 - currentRendered;
-                    const batchSize = 4;
                     const loadInterval = setInterval(() => {
                         const remaining = PROJECTS.length - renderedIndices.size;
-                        if (remaining <= 0 || renderedIndices.has(idx)) { clearInterval(
-                            loadInterval);
-                            setTimeout(pickRandomProject, 150); return; }
-                        const toLoad = Math.min(batchSize, remaining);
-                        for (let i = 0; i < toLoad; i++) { const nextIdx = renderedIndices.size; if (
-                                nextIdx < PROJECTS.length) addItem(PROJECTS[nextIdx],
-                            nextIdx); }
-                        if (renderedIndices.has(idx)) { clearInterval(loadInterval);
-                            setTimeout(pickRandomProject, 150); }
+                        if (remaining <= 0 || renderedIndices.has(idx)) { clearInterval(loadInterval); setTimeout(pickRandomProject, 150); return; }
+                        const toLoad = Math.min(4, remaining);
+                        for (let i = 0; i < toLoad; i++) { const nextIdx = renderedIndices.size; if (nextIdx < PROJECTS.length) addItem(PROJECTS[nextIdx], nextIdx); }
+                        if (renderedIndices.has(idx)) { clearInterval(loadInterval); setTimeout(pickRandomProject, 150); }
                     }, 80);
                     return;
                 }
-                showToast(p.n, p.c);
-                return;
+                showToast(p.n, p.c); return;
             }
             target.scrollIntoView({ behavior: 'smooth', block: 'center' });
             setTimeout(() => target.classList.add('highlight'), 500);
             showToast(p.n, p.c);
             setTimeout(() => target.classList.remove('highlight'), 2000);
-            rouletteBtn.classList.add('spinning');
-            setTimeout(() => rouletteBtn.classList.remove('spinning'), 800);
+            rouletteBtn.classList.add('spinning'); setTimeout(() => rouletteBtn.classList.remove('spinning'), 800);
         }
-
-        function showToast(name, cat) { toastName.textContent = name;
-            toastCat.textContent = cat || '';
-            toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 3500); }
+        function showToast(name, cat) { toastName.textContent = name; toastCat.textContent = cat || ''; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3500); }
         rouletteBtn.addEventListener('click', pickRandomProject);
-        toastClose.addEventListener('click', () => { toast.classList.remove('show');
-            clearTimeout(toastTimer); });
-        document.addEventListener('click', (e) => { if (toast.classList.contains('show') && !toast.contains(e.target) && e
-                .target !== rouletteBtn) { toast.classList.remove('show');
-                clearTimeout(toastTimer); } });
+        toastClose.addEventListener('click', () => { toast.classList.remove('show'); clearTimeout(toastTimer); });
+        document.addEventListener('click', (e) => { if (toast.classList.contains('show') && !toast.contains(e.target) && e.target !== rouletteBtn) { toast.classList.remove('show'); clearTimeout(toastTimer); } });
 
         // --- TIMELINE ---
-        const tlLeft = document.getElementById('tlLeft'),
-            tlRight = document.getElementById('tlRight'),
-            tlPath = document.getElementById('tlPath');
+        const tlLeft = document.getElementById('tlLeft'), tlRight = document.getElementById('tlRight'), tlPath = document.getElementById('tlPath');
         TIMELINE.forEach((item) => {
-            const lEl = document.createElement('div');
-            lEl.className = 'tl-item';
-            if (item.side === 'l') lEl.innerHTML =
-                `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`;
-            tlLeft.appendChild(lEl);
-            const rEl = document.createElement('div');
-            rEl.className = 'tl-item-r';
-            if (item.side === 'r') rEl.innerHTML =
-                `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`;
-            tlRight.appendChild(rEl);
+            const el = document.createElement('div'); el.className = item.side === 'l' ? 'tl-item' : 'tl-item-r';
+            el.innerHTML = `<div class="tl-period">${item.y}</div><div class="tl-role">${item.r}</div><div class="tl-co">${item.co}</div>`;
+            if (item.side === 'l') tlLeft.appendChild(el); else tlRight.appendChild(el);
         });
-
         function updateTimeline() {
-            const sec = document.getElementById('timeline');
-            const rect = sec.getBoundingClientRect();
-            const total = sec.offsetHeight;
+            const sec = document.getElementById('timeline'); const rect = sec.getBoundingClientRect(); const total = sec.offsetHeight;
             const p = Math.max(0, Math.min(1, (-rect.top + window.innerHeight * 0.55) / total));
             tlPath.style.strokeDashoffset = 3000 - 3000 * p;
-            document.querySelectorAll('.tl-item, .tl-item-r').forEach(el => {
-                const r = el.getBoundingClientRect();
-                el.classList.toggle('lit', r.top < window.innerHeight * 0.7);
-            });
+            document.querySelectorAll('.tl-item, .tl-item-r').forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle('lit', r.top < window.innerHeight * 0.7); });
         }
-        window.addEventListener('scroll', updateTimeline, { passive: true });
-        updateTimeline();
+        window.addEventListener('scroll', updateTimeline, { passive: true }); updateTimeline();
 
         // --- TOOLS ---
         function makeGroup(containerId, label, tools) {
-            const wrap = document.getElementById(containerId);
-            wrap.innerHTML =
-                `<div class="tools-group-label">${label}</div><div class="tools-list" id="list-${containerId}"></div>`;
+            const wrap = document.getElementById(containerId); wrap.innerHTML = `<div class="tools-group-label">${label}</div><div class="tools-list" id="list-${containerId}"></div>`;
             const list = document.getElementById(`list-${containerId}`);
-            tools.forEach((t, i) => { const el = document.createElement('div');
-                el.className = 'tool-tag';
-                el.textContent = t;
-                el.style.transitionDelay = `${i * 55}ms`;
-                list.appendChild(el); });
+            tools.forEach((t, i) => { const el = document.createElement('div'); el.className = 'tool-tag'; el.textContent = t; el.style.transitionDelay = `${i * 55}ms`; list.appendChild(el); });
         }
-        makeGroup('swGroup', 'Design Software', SW_TOOLS);
-        makeGroup('aiGroup', 'AI Tools', AI_TOOLS);
-        const toolObs = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.tool-tag').forEach(t => t
-                        .classList.add('in'));
-                    toolObs.unobserve(e.target); } });
-        }, { threshold: 0.2 });
-        toolObs.observe(document.getElementById('tools'));
+        makeGroup('swGroup', 'Design Software', SW_TOOLS); makeGroup('aiGroup', 'AI Tools', AI_TOOLS);
+        const toolObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.tool-tag').forEach(t => t.classList.add('in')); toolObs.unobserve(e.target); } }); }, { threshold: 0.2 }); toolObs.observe(document.getElementById('tools'));
 
-        // --- CLIENTS MARQUEE (robust fallback) ---
+        // --- CLIENTS MARQUEE (touch to pause) ---
         function fillLogoMarquee(id, logos) {
-            const track = document.getElementById(id);
-            track.innerHTML = '';
+            const track = document.getElementById(id); track.innerHTML = '';
             const doubled = [...logos, ...logos];
             doubled.forEach(file => {
-                const chip = document.createElement('div');
-                chip.className = 'logo-chip';
-                const plate = document.createElement('div');
-                plate.className = 'logo-plate';
-                
-                const fallbackText = document.createElement('span');
-                fallbackText.className = 'logo-fallback';
-                fallbackText.textContent = file.replace(/\.png$/i, '');
-                
-                const img = document.createElement('img');
-                img.src = 'images/clients/' + encodeURI(file);
-                img.alt = file.replace(/\.png$/i, '');
-                img.loading = 'lazy';
-                
-                img.onload = () => {
-                    img.classList.add('loaded');
-                };
-                img.onerror = () => {
-                    img.style.display = 'none';
-                };
-                
-                plate.appendChild(img);
-                plate.appendChild(fallbackText);
-                chip.appendChild(plate);
-                track.appendChild(chip);
+                const chip = document.createElement('div'); chip.className = 'logo-chip';
+                const plate = document.createElement('div'); plate.className = 'logo-plate';
+                const fallbackText = document.createElement('span'); fallbackText.className = 'logo-fallback'; fallbackText.textContent = file.replace(/\.png$/i, '');
+                const img = document.createElement('img'); img.src = 'images/clients/' + encodeURI(file); img.alt = file.replace(/\.png$/i, ''); img.loading = 'lazy';
+                img.onload = () => img.classList.add('loaded');
+                img.onerror = () => img.style.display = 'none';
+                plate.appendChild(img); plate.appendChild(fallbackText);
+                chip.appendChild(plate); track.appendChild(chip);
             });
         }
         fillLogoMarquee('mq1', CLIENT_LOGOS);
         fillLogoMarquee('mq2', [...CLIENT_LOGOS].reverse());
 
-        // --- PROCESS ---
-        const psObs = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { $$('.process-step').forEach((s, i) => setTimeout(() => s
-                        .classList.add('in'), i * 110));
-                    psObs.disconnect(); } });
-        }, { threshold: 0.15 });
-        if ($('process')) psObs.observe($('process'));
-
-        // --- DIVIDERS ---
-        ['div1', 'div2'].forEach(id => {
-            const el = $(id);
-            if (!el) return;
-            const o = new IntersectionObserver(entries => {
-                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in');
-                        o.unobserve(e.target); } });
-            }, { threshold: 0.5 });
-            o.observe(el);
+        // Toggle pause on tap/click for each marquee track
+        document.querySelectorAll('.marquee-track').forEach(track => {
+            track.addEventListener('click', () => track.classList.toggle('paused'));
+            track.addEventListener('touchend', (e) => { e.preventDefault(); track.classList.toggle('paused'); });
         });
 
+        // --- PROCESS ---
+        const psObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { $$('.process-step').forEach((s,i) => setTimeout(() => s.classList.add('in'), i * 110)); psObs.disconnect(); } }); }, { threshold: 0.15 }); if ($('process')) psObs.observe($('process'));
+
+        // --- DIVIDERS ---
+        ['div1','div2'].forEach(id => { const el = $(id); if (!el) return; const o = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }); }, { threshold: 0.5 }); o.observe(el); });
+
         // --- BACK TOP ---
-        const backTop = $('back-top');
-        window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 600), { passive: true });
-        backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        const backTop = $('back-top'); window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 600), { passive: true }); backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
         // --- ACTIVE NAV ---
-        const sections = ['about', 'expertise', 'process', 'work', 'timeline', 'tools', 'clients', 'contact'];
-        const navLinks = $$('.nav-links a');
-
-        function updateActiveNav() {
-            let current = '';
-            sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight *
-                    0.5) current = id; });
-            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current}`));
-        }
+        const sections = ['about','expertise','process','work','timeline','tools','clients','contact']; const navLinks = $$('.nav-links a');
+        function updateActiveNav() { let current = ''; sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.5) current = id; }); navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current}`)); }
         window.addEventListener('scroll', updateActiveNav, { passive: true });
 
         // --- SIDE LABEL (desktop only) ---
-        const sideLabel = $('sideLabel');
-        const sectionLabels = { hero: 'Senior Designer · Riyadh', about: 'About Yasser', expertise: 'Disciplines',
-            process: 'The Process', work: 'Selected Work', timeline: '27 Years', tools: 'Toolkit', clients: 'Clients',
-            contact: 'Get in Touch' };
-
-        function updateSideLabel() {
-            if (!isFinePointer || window.innerWidth <= 960) { if (sideLabel) sideLabel.style.display = 'none'; return; }
-            if (sideLabel) sideLabel.style.display = '';
-            let current = 'hero';
-            sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight *
-                    0.4) current = id; });
-            if (sideLabel) sideLabel.textContent = sectionLabels[current] || '';
-        }
-        window.addEventListener('scroll', updateSideLabel, { passive: true });
-        window.addEventListener('resize', updateSideLabel);
+        const sideLabel = $('sideLabel'); const sectionLabels = { hero:'Senior Designer · Riyadh', about:'About Yasser', expertise:'Disciplines', process:'The Process', work:'Selected Work', timeline:'27 Years', tools:'Toolkit', clients:'Clients', contact:'Get in Touch' };
+        function updateSideLabel() { if (!isFinePointer || window.innerWidth <= 960) { if (sideLabel) sideLabel.style.display = 'none'; return; } if (sideLabel) sideLabel.style.display = ''; let current = 'hero'; sections.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id; }); if (sideLabel) sideLabel.textContent = sectionLabels[current] || ''; }
+        window.addEventListener('scroll', updateSideLabel, { passive: true }); window.addEventListener('resize', updateSideLabel);
 
         // --- PARALLAX ---
-        const heroOrb = document.querySelector('.hero-orb'),
-            heroTitles = document.querySelector('.hero-titles');
-
-        function updateParallax() {
-            const sy = window.scrollY;
-            if (heroOrb) heroOrb.style.transform = `translate(${sy * 0.04}px, ${sy * 0.12}px) scale(1.04)`;
-            if (heroTitles) heroTitles.style.transform = `translateY(${sy * 0.18}px)`;
-        }
+        const heroOrb = document.querySelector('.hero-orb'), heroTitles = document.querySelector('.hero-titles');
+        function updateParallax() { const sy = window.scrollY; if (heroOrb) heroOrb.style.transform = `translate(${sy * 0.04}px, ${sy * 0.12}px) scale(1.04)`; if (heroTitles) heroTitles.style.transform = `translateY(${sy * 0.18}px)`; }
         window.addEventListener('scroll', updateParallax, { passive: true });
 
         // --- YEAR STRIP ---
-        function updateYearStrip() {
-            const yearEls = $$('.hero-year-num');
-            const p = Math.min(window.scrollY / (window.innerHeight * 0.8), 1);
-            const activeIdx = Math.min(Math.floor(p * yearEls.length), yearEls.length - 1);
-            yearEls.forEach((el, i) => el.classList.toggle('hero-year-active', i === yearEls.length - 1 - activeIdx));
-        }
+        function updateYearStrip() { const yearEls = $$('.hero-year-num'); const p = Math.min(window.scrollY / (window.innerHeight * 0.8), 1); const activeIdx = Math.min(Math.floor(p * yearEls.length), yearEls.length - 1); yearEls.forEach((el,i) => el.classList.toggle('hero-year-active', i === yearEls.length - 1 - activeIdx)); }
         window.addEventListener('scroll', updateYearStrip, { passive: true });
 
         // --- LIGHTBOX ---
-        let lbItems = [],
-            lbCurrent = 0;
-
-        function buildLBItems() {
-            lbItems = PROJECTS.map((p) => { const idx = PROJECTS.indexOf(p); return { src: `images/projects/${String(idx + 1).padStart(2, '0')}.jpg`, name: p.n,
-                    meta: `${p.c} · ${p.y}`, idx }; });
-        }
-        const lb = $('lb'),
-            lbImg = $('lb-img'),
-            lbTitleEl = $('lb-title'),
-            lbMetaEl = $('lb-meta');
-
-        function openLB(src, title, meta, idx) { buildLBItems();
-            lbCurrent = lbItems.findIndex(it => it.idx === idx); if (lbCurrent < 0) lbCurrent = 0;
-            showLBItem(lbCurrent);
-            lb.classList.add('open');
-            document.body.style.overflow = 'hidden'; }
-
-        function showLBItem(i) { const item = lbItems[i]; if (!item) return;
-            lbImg.style.opacity = '0';
-            lbImg.style.transform = 'scale(0.97)';
-            setTimeout(() => { lbImg.src = item.src;
-                lbTitleEl.textContent = item.name;
-                lbMetaEl.textContent = item.meta;
-                lbImg.onerror = () => { lbImg.src = makeSVG(600, 400, item.name, item.idx); };
-                lbImg.style.transition = 'opacity .4s var(--ease), transform .4s var(--ease)';
-                lbImg.style.opacity = '1';
-                lbImg.style.transform = 'scale(1)'; }, 150);
-            $('lb-prev').style.opacity = i > 0 ? '1' : '0.2';
-            $('lb-next').style.opacity = i < lbItems.length - 1 ? '1' : '0.2'; }
-
-        function closeLB() { lb.classList.remove('open');
-            document.body.style.overflow = ''; }
-        $('lb-close').addEventListener('click', closeLB);
-        lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
-        $('lb-prev').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent > 0) { lbCurrent--;
-                showLBItem(lbCurrent); } });
-        $('lb-next').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent < lbItems.length - 1) { lbCurrent++;
-                showLBItem(lbCurrent); } });
-        document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape')
-                closeLB(); if (e.key === 'ArrowLeft' && lbCurrent > 0) { lbCurrent--;
-                showLBItem(lbCurrent); } if (e.key === 'ArrowRight' && lbCurrent < lbItems.length - 1) { lbCurrent++;
-                showLBItem(lbCurrent); } });
-
-        let lbTouchX = 0;
-        lb.addEventListener('touchstart', e => { lbTouchX = e.touches[0].clientX; }, { passive: true });
-        lb.addEventListener('touchend', e => {
-            const dx = e.changedTouches[0].clientX - lbTouchX;
-            if (Math.abs(dx) > 50) { if (dx < 0 && lbCurrent < lbItems.length - 1) { lbCurrent++;
-                    showLBItem(lbCurrent); } if (dx > 0 && lbCurrent > 0) { lbCurrent--;
-                    showLBItem(lbCurrent); } }
-        }, { passive: true });
+        let lbItems = [], lbCurrent = 0;
+        function buildLBItems() { lbItems = PROJECTS.map((p) => { const idx = PROJECTS.indexOf(p); return { src: `images/projects/${String(idx + 1).padStart(2, '0')}.jpg`, name: p.n, meta: `${p.c} · ${p.y}`, idx }; }); }
+        const lb = $('lb'), lbImg = $('lb-img'), lbTitleEl = $('lb-title'), lbMetaEl = $('lb-meta');
+        function openLB(src, title, meta, idx) { buildLBItems(); lbCurrent = lbItems.findIndex(it => it.idx === idx); if (lbCurrent < 0) lbCurrent = 0; showLBItem(lbCurrent); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function showLBItem(i) { const item = lbItems[i]; if (!item) return; lbImg.style.opacity = '0'; lbImg.style.transform = 'scale(0.97)'; setTimeout(() => { lbImg.src = item.src; lbTitleEl.textContent = item.name; lbMetaEl.textContent = item.meta; lbImg.onerror = () => { lbImg.src = makeSVG(600, 400, item.name, item.idx); }; lbImg.style.transition = 'opacity .4s var(--ease), transform .4s var(--ease)'; lbImg.style.opacity = '1'; lbImg.style.transform = 'scale(1)'; }, 150); $('lb-prev').style.opacity = i > 0 ? '1' : '0.2'; $('lb-next').style.opacity = i < lbItems.length - 1 ? '1' : '0.2'; }
+        function closeLB() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+        $('lb-close').addEventListener('click', closeLB); lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+        $('lb-prev').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } });
+        $('lb-next').addEventListener('click', e => { e.stopPropagation(); if (lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } });
+        document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft' && lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } if (e.key === 'ArrowRight' && lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } });
+        let lbTouchX = 0; lb.addEventListener('touchstart', e => { lbTouchX = e.touches[0].clientX; }, { passive: true }); lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - lbTouchX; if (Math.abs(dx) > 50) { if (dx < 0 && lbCurrent < lbItems.length - 1) { lbCurrent++; showLBItem(lbCurrent); } if (dx > 0 && lbCurrent > 0) { lbCurrent--; showLBItem(lbCurrent); } } }, { passive: true });
 
         // --- BUTTON HOVER PARALLAX (desktop only) ---
         if (isFinePointer) {
             $$('.hero-cta, .load-more-btn, #back-top, .roulette-btn').forEach(btn => {
-                btn.addEventListener('mousemove', e => {
-                    const rect = btn.getBoundingClientRect();
-                    const cx = rect.left + rect.width / 2,
-                        cy = rect.top + rect.height / 2;
-                    const dx = (e.clientX - cx) * 0.25,
-                        dy = (e.clientY - cy) * 0.25;
-                    btn.style.transform = `translate(${dx}px, ${dy}px)`;
-                });
+                btn.addEventListener('mousemove', e => { const rect = btn.getBoundingClientRect(); const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2; btn.style.transform = `translate(${(e.clientX - cx)*0.25}px, ${(e.clientY - cy)*0.25}px)`; });
                 btn.addEventListener('mouseleave', () => btn.style.transform = '');
             });
         }
 
-        // --- KEYBOARD SHORTCUT FOR ROULETTE ---
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'r' || e.key === 'R') { if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest(
-                        'input, textarea')) { e.preventDefault();
-                    pickRandomProject(); } }
-        });
+        // --- KEYBOARD SHORTCUT ---
+        document.addEventListener('keydown', (e) => { if (e.key === 'r' || e.key === 'R') { if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input, textarea')) { e.preventDefault(); pickRandomProject(); } } });
 
         // --- INIT ---
         buildGrid();
-        setTimeout(() => {
-            $$('.reveal, .reveal-left').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < window
-                    .innerHeight * 0.95) el.classList.add('in'); });
-        }, 120);
-        updateActiveNav();
-        updateSideLabel();
+        setTimeout(() => { $$('.reveal, .reveal-left').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight * 0.95) el.classList.add('in'); }); }, 120);
+        updateActiveNav(); updateSideLabel();
     </script>
 </body>
 </html>
